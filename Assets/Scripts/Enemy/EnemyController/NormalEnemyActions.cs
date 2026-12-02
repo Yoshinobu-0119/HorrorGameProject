@@ -75,6 +75,5 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
 
         actionsRegistered = true;
 
-        Debug.Log("“G‚Ìs“®“o˜^Š®—¹");
     }
 }

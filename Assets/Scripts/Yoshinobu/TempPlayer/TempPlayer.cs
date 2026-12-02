@@ -18,7 +18,8 @@ public class PlayerController : MonoBehaviour
     public float jumpPow = 5.0f;
     public float acceleration = 20f;
     public float deceleration = 25f;
-    public float slopeStickForce = 10f;
+    public float slopeStickForce = 12f; // 坂に吸いつく力
+    public float slopeSnapDistance = 0.5f; // 坂とみなして吸着する足元からの距離
     private Vector3 moveVelocity;
     private float verticalVelocity;
     private bool isJumping;
@@ -115,9 +116,11 @@ public class PlayerController : MonoBehaviour
 
     private void CalculateGravity()
     {
+        // 足元の地面情報を取得
+        bool hasSlopeBelow = TryGetSlopeNormal(out Vector3 groundNormal);
+
         if (characterController.isGrounded)
         {
-            // ジャンプ入力があった瞬間
             if (jump.WasPressedThisFrame())
             {
                 verticalVelocity = Mathf.Sqrt(jumpPow * 2f * gravity);
@@ -125,29 +128,55 @@ public class PlayerController : MonoBehaviour
             }
             else if (!isJumping)
             {
-                verticalVelocity = (moveVelocity.sqrMagnitude > 0.01f) ? -slopeStickForce : -2f;
+                // 坂の上にいて移動中なら強く押し付け、平地や停止中なら軽く(-2f)押し付ける
+                bool isOnSlope = groundNormal != Vector3.up;
+                verticalVelocity = (isOnSlope && moveVelocity.sqrMagnitude > 0.01f) ? -slopeStickForce : -2f;
             }
         }
         else
         {
-            //坂を下り始めて一瞬浮いた（isGroundedがfalseになった）場合でも、ジャンプ中でなければ即座に下へ引き戻す
-            if (!isJumping && verticalVelocity < 0f && IsGroundBelow())
+            // ジャンプ中ではなく、かつ「すぐ下に歩ける角度の坂がある」場合のみスナップさせる
+            // ※崖から出た場合は hasSlopeBelow が false になるため、ここを通らず自然な落下になる
+            if (!isJumping && verticalVelocity <= 0f && verticalVelocity >= -slopeStickForce && hasSlopeBelow)
             {
                 verticalVelocity = -slopeStickForce;
             }
             else
             {
+                // 崖から歩き出した瞬間（押し付け力がかかっていた直後）は初速を0にリセットして自然落下させる
+                if (!isJumping && Mathf.Approximately(verticalVelocity, -slopeStickForce))
+                {
+                    verticalVelocity = 0f;
+                }
+
                 verticalVelocity -= gravity * Time.deltaTime;
             }
         }
     }
 
-    // ★追加：足元のすぐ近くに地面（坂）があるかを判定するメソッド
-    private bool IsGroundBelow()
+    /// <summary>
+    /// 足元に「歩行可能な坂」があるか判定し、その法線を取得する
+    /// </summary>
+    private bool TryGetSlopeNormal(out Vector3 normal)
     {
-        // カプセルの底面付近から真下に短いRayを飛ばす
-        float rayLength = (characterController.height * 0.5f) + characterController.skinWidth + 0.5f;
-        return Physics.Raycast(transform.position, Vector3.down, rayLength);
+        normal = Vector3.up;
+
+        // CharacterControllerの中心から真下へSphereCast（Raycastより段差の縁で抜けにくい）
+        float radius = characterController.radius * 0.9f;
+        float castDistance = (characterController.height * 0.5f) - radius + characterController.skinWidth + slopeSnapDistance;
+
+        if (Physics.SphereCast(transform.position, radius, Vector3.down, out RaycastHit hit, castDistance))
+        {
+            float angle = Vector3.Angle(hit.normal, Vector3.up);
+            // CharacterControllerで登れる角度（Slope Limit）以内なら「坂」とみなす
+            if (angle <= characterController.slopeLimit)
+            {
+                normal = hit.normal;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>

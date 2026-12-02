@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: 284165970697130861}
   m_Layer: 0
   m_Name: PlayerBase
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -137,6 +137,8 @@ MonoBehaviour:
   jumpPow: 1
   acceleration: 20
   deceleration: 20
+  slopeStickForce: 12
+  slopeSnapDistance: 0.5
   camDirection: {x: 0, y: 0}
   mouseSensitivity: 0.15
   gamepadRotateSpeed: 180
@@ -225,13 +227,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65fc0c886da9db241a5911cfe2fe1d15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  p_date: {fileID: 0}
   inventory: {fileID: 7948625290664734508}
   playerController: {fileID: 0}
   attackOrigin: {fileID: 6724131663636314531}
   audioSource: {fileID: 0}
-  maxHp: 100
-  currentHp: 100
-  goldscore: 0
   interactRange: 90
   interactLayer:
     serializedVersion: 2

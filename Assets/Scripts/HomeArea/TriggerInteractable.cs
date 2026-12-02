@@ -11,8 +11,7 @@ public class TriggerInteractable : MonoBehaviour
     [Header("お金・スコア設定（0なら無料）")]
     [Tooltip("Playerスクリプトが付いているプレイヤーオブジェクトをアサイン（未設定なら触れた相手から自動取得）")]
     public PlayerDateManager player;
-    [Tooltip("発動に必要な最低スコア（この値以上なら発動）")]
-    public int requiredScore = 0;
+    public ClearCost clearcost = ClearCost.None;
 
     [Header("実行するギミック（発動・支払い成功時）")]
     public UnityEvent onInteract;
@@ -36,20 +35,25 @@ public class TriggerInteractable : MonoBehaviour
             player = other.GetComponentInParent<PlayerDateManager>();
         }
 
-        // 必要スコアが1以上設定されている場合は判定を行う
-        if (requiredScore > 0)
+        // None以外の条件が選択されている場合は判定を行う
+        if (clearcost != ClearCost.None)
         {
             if (player == null)
             {
-                Debug.LogWarning("TriggerInteractableObjectにPlayerが設定されていません！");
+                Debug.LogWarning("TriggerInteractableObjectにPlayerまたはPlayerDateManagerが設定されていません！");
                 return;
             }
 
-            // お金が足りなければ失敗イベントを呼んで中断
-            if (player.goldscore < requiredScore)
+            int requiredScore = player.GetCheckCost(clearcost);
+
+            if (requiredScore > 0)
             {
-                onNotEnoughMoney.Invoke();
-                return;
+                // 所持スコアが足りなければ失敗イベントを呼んで中断（消費はしない）
+                if (player.goldscore < requiredScore)
+                {
+                    onNotEnoughMoney.Invoke();
+                    return;
+                }
             }
         }
 

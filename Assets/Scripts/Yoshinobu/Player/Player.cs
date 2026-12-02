@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerController playerController; // 選択スロット取得用
     [SerializeField] private Transform attackOrigin; // カメラや銃口の位置
     [SerializeField] private AudioSource audioSource;
+    public Transform AttackOrigin => attackOrigin;
 
     [Header("ステータス")]
     [SerializeField] public float maxHp = 100f;
@@ -228,16 +229,6 @@ public class Player : MonoBehaviour
     {
         currentHp = Mathf.Min(currentHp + amount, maxHp);
         Debug.Log($"HP回復: {amount} / 現在HP: {currentHp}");
-    }
-
-    public void PerformRangedAttack(int damage, float range, GameObject bulletPrefab)
-    {
-        Debug.Log($"[銃] 威力: {damage} / 射程: {range}");
-        Ray ray = new Ray(attackOrigin.position, attackOrigin.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, range))
-        {
-            Debug.Log($"着弾: {hit.collider.name}");
-        }
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)

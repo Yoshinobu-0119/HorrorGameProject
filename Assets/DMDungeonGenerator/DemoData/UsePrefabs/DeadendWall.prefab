@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2650305795459058530}
   - component: {fileID: 3141944285769155288}
   - component: {fileID: 8913563202757027470}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapCube
   m_TagString: Untagged
   m_Icon: {fileID: 0}

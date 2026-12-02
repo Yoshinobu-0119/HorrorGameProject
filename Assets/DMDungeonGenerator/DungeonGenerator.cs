@@ -1095,6 +1095,7 @@ namespace DMDungeonGenerator
 
             if (b)
             {
+                //ループ部屋を黒く塗る
 #if UNITY_EDITOR
                 roomObj.GetComponent<GameplayRoom>().ColorRoom(Color.black);
 #endif

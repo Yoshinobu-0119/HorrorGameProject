@@ -34,8 +34,6 @@ public class EnemyBrain : MonoBehaviour
         if (isRunning) { return; }
 
         isRunning = true;
-
-        Debug.Log("“Gvl‹N“®");
     }
 
     public void StopBrain()

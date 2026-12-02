@@ -152,7 +152,7 @@ GameObject:
   - component: {fileID: 3768431830694802711}
   - component: {fileID: 5672152923214816418}
   - component: {fileID: 6248399783259127731}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

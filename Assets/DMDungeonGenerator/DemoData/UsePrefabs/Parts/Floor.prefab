@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 7829868500927021763}
   - component: {fileID: 489113845456393542}
   - component: {fileID: 6023522856207948340}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapFloor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

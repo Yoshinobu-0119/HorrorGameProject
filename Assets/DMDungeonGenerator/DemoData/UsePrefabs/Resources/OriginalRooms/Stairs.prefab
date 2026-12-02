@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 7834380209166066125}
   - component: {fileID: 3617865885691503970}
   - component: {fileID: 8629076120400616447}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapFloor (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,7 @@ GameObject:
   - component: {fileID: 5331449428445095991}
   - component: {fileID: 7514903008707223067}
   - component: {fileID: 2501211265125154389}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapFloor (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -474,7 +474,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &4459378641174800384
 Transform:
   m_ObjectHideFlags: 0
@@ -504,7 +504,7 @@ GameObject:
   - component: {fileID: 4100601282458132796}
   - component: {fileID: 4224627823742422410}
   - component: {fileID: 2084510487584869854}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: MiniMapFloor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

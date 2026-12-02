@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -22,15 +23,19 @@ public class ItemGenerator : MonoBehaviour
     [SerializeField] private float minItemAmount = 1f;
     [Tooltip("生成するアイテムの最大回数（個数）")]
     [SerializeField] private float maxItemAmount = 1f;
+    [Tooltip("1個ずつ生成する際の間隔（秒）。0なら同時に生成")]
+    [Min(0f)][SerializeField] private float spawnInterval = 0.1f;
     [Tooltip("生成時の射出速度（ローカル基準で前方に飛ばしたい場合はTransformの向きを考慮）")]
     [SerializeField] private Vector3 spawnShootVelocity;
     [SerializeField] private bool generateOnStart = false;
+
+    private Coroutine _spawnCoroutine;
 
     private void Start()
     {
         if (generateOnStart)
         {
-            GenerateItems();
+            TriggerGenerate();
         }
     }
 
@@ -39,37 +44,44 @@ public class ItemGenerator : MonoBehaviour
     /// </summary>
     public void TriggerGenerate()
     {
-        GenerateItems();
-    }
-
-    /// <summary>
-    /// minItemAmount〜maxItemAmount の回数分、ランダムにアイテムを生成する
-    /// </summary>
-    public List<DropItem> GenerateItems()
-    {
-        List<DropItem> generatedList = new List<DropItem>();
-
         if (itemPrefab == null || spawnItems == null || spawnItems.Length == 0)
         {
             Debug.LogWarning("ItemGenerator: itemPrefab または spawnItems が未設定です。");
-            return generatedList;
+            return;
         }
 
-        // floatで指定された生成回数を整数に丸めてランダム決定
+        // すでに連続生成中の場合は重複実行を防ぐか、新しく始める
+        if (_spawnCoroutine != null)
+        {
+            StopCoroutine(_spawnCoroutine);
+        }
+
+        _spawnCoroutine = StartCoroutine(GenerateItemsRoutine());
+    }
+
+    /// <summary>
+    /// インターバルを挟みながら1個ずつアイテムを生成するコルーチン
+    /// </summary>
+    private IEnumerator GenerateItemsRoutine()
+    {
         int minCount = Mathf.Max(0, Mathf.RoundToInt(minItemAmount));
         int maxCount = Mathf.Max(minCount, Mathf.RoundToInt(maxItemAmount));
         int spawnCount = Random.Range(minCount, maxCount + 1);
 
+        WaitForSeconds wait = spawnInterval > 0f ? new WaitForSeconds(spawnInterval) : null;
+
         for (int i = 0; i < spawnCount; i++)
         {
-            DropItem dropped = SpawnSingleItem();
-            if (dropped != null)
+            SpawnSingleItem();
+
+            // 最後の1個を出した後は待たずに終了
+            if (wait != null && i < spawnCount - 1)
             {
-                generatedList.Add(dropped);
+                yield return wait;
             }
         }
 
-        return generatedList;
+        _spawnCoroutine = null;
     }
 
     /// <summary>

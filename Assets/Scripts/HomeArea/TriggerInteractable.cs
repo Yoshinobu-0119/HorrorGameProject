@@ -10,7 +10,7 @@ public class TriggerInteractable : MonoBehaviour
 
     [Header("お金・スコア設定（0なら無料）")]
     [Tooltip("Playerスクリプトが付いているプレイヤーオブジェクトをアサイン（未設定なら触れた相手から自動取得）")]
-    public Player player;
+    public PlayerDateManager player;
     [Tooltip("発動に必要な最低スコア（この値以上なら発動）")]
     public int requiredScore = 0;
 
@@ -33,7 +33,7 @@ public class TriggerInteractable : MonoBehaviour
         // InspectorでPlayerを入れ忘れても、触れた相手から自動取得する保険
         if (player == null)
         {
-            player = other.GetComponentInParent<Player>();
+            player = other.GetComponentInParent<PlayerDateManager>();
         }
 
         // 必要スコアが1以上設定されている場合は判定を行う

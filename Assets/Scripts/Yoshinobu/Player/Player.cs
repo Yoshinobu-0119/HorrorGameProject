@@ -5,17 +5,12 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     [Header("コンポーネント参照")]
+    [SerializeField] private PlayerDateManager p_date;
     [SerializeField] private InventorySystem inventory;
     [SerializeField] private PlayerController playerController; // 選択スロット取得用
     [SerializeField] private Transform attackOrigin; // カメラや銃口の位置
     [SerializeField] private AudioSource audioSource;
 
-    [Header("ステータス")]
-    [SerializeField] public float maxHp = 100f;
-    [SerializeField] public float currentHp = 100f;
-
-    [Header("スコア")]
-    [SerializeField] public int goldscore = 0;
 
     [Header("インタラクト設定")]
     [SerializeField] private float interactRange = 3.0f; // アイテムを拾える距離
@@ -37,6 +32,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
+        if (p_date == null) p_date = GetComponent<PlayerDateManager>();
         if (inventory == null) inventory = GetComponent<InventorySystem>();
         if (playerController == null) playerController = GetComponent<PlayerController>();
         if (audioSource == null) audioSource = GetComponent<AudioSource>();
@@ -226,8 +222,8 @@ public class Player : MonoBehaviour
     // 各アクションから呼び出される具体的な受け皿ロジック
     public void Heal(float amount)
     {
-        currentHp = Mathf.Min(currentHp + amount, maxHp);
-        Debug.Log($"HP回復: {amount} / 現在HP: {currentHp}");
+        p_date.currentHp = Mathf.Min(p_date.currentHp + amount, p_date.maxHp);
+        Debug.Log($"HP回復: {amount} / 現在HP: {p_date.currentHp}");
     }
 
     public void PerformRangedAttack(int damage, float range, GameObject bulletPrefab)
@@ -255,16 +251,16 @@ public class Player : MonoBehaviour
 
     public void PlusScore(int p_score)
     {
-        goldscore += p_score;
-        Debug.Log($"宝の金額: {p_score}/現在の金額:{goldscore}");
+        p_date.goldscore += p_score;
+        Debug.Log($"宝の金額: {p_score}/現在の金額:{p_date.goldscore}");
     }
 
     public bool MinusScore(int m_score)
     {
-        if (goldscore >= m_score)
+        if (p_date.goldscore >= m_score)
         {
-            goldscore -= m_score;
-            Debug.Log($"引かれる金額: {m_score}/現在の金額:{goldscore}");
+            p_date.goldscore -= m_score;
+            Debug.Log($"引かれる金額: {m_score}/現在の金額:{p_date.goldscore}");
             return true;
         }
         else
@@ -284,7 +280,7 @@ public class Player : MonoBehaviour
         if (GameSessionData.Instance == null) return;
 
         ItemInstance[] currentSlots = inventory != null ? inventory.Slots : null;
-        GameSessionData.Instance.SaveSession(maxHp, currentHp, goldscore, currentSlots);
+        GameSessionData.Instance.SaveSession(p_date.maxHp, p_date.currentHp, p_date.goldscore, currentSlots);
     }
 
     /// <summary>
@@ -294,9 +290,9 @@ public class Player : MonoBehaviour
     {
         if (GameSessionData.Instance == null || !GameSessionData.Instance.HasSavedData) return;
 
-        maxHp = GameSessionData.Instance.MaxHp;
-        currentHp = GameSessionData.Instance.CurrentHp;
-        goldscore = GameSessionData.Instance.GoldScore;
+        p_date.maxHp = GameSessionData.Instance.MaxHp;
+        p_date.currentHp = GameSessionData.Instance.CurrentHp;
+        p_date.goldscore = GameSessionData.Instance.GoldScore;
 
         if (inventory != null)
         {

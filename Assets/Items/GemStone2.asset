@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00469f650877ae8438333fde3ea3df11, type: 3}
   m_Name: GemStone2
   m_EditorClassIdentifier: 
-  id: 
-  itemName: 
+  id: 4
+  itemName: gemStone2
   icon: {fileID: 0}
-  itemModel: {fileID: 0}
+  itemModel: {fileID: 2814328023115365684, guid: d103e843df754664c99d69ab34614343, type: 3}
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 1, y: 1, z: 1}
   offsetRotation: {x: 0, y: 0, z: 0}
-  baseSellValue: 0
-  maxStackSize: 1
+  baseSellValue: 60
+  maxStackSize: 5
   useSound: {fileID: 0}
   executeDuration: 0
   reduceAmountOnUse: 0

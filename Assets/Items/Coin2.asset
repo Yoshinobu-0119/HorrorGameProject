@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00469f650877ae8438333fde3ea3df11, type: 3}
   m_Name: Coin2
   m_EditorClassIdentifier: 
-  id: 3
+  id: 2
   itemName: coin2
   icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
   itemModel: {fileID: 7242137530764571383, guid: 2e7faf7ec220a1c498a7b67abbe576e0, type: 3}

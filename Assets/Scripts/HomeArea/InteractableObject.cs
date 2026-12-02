@@ -18,8 +18,8 @@ public class InteractableObject : MonoBehaviour
     [Header("お金・スコア設定（0なら無料）")]
     [Tooltip("Playerスクリプトが付いているプレイヤーオブジェクトをアサイン")]
     public Player player;
-    [Tooltip("支払う金額（0の場合はお金を消費せずそのままギミック発動）")]
-    public int cost = 0;
+    public PlayerDateManager p_date;
+    public CostType costType = CostType.Free;
 
     [Header("実行するギミック（支払い成功時）")]
     public UnityEvent onInteract;
@@ -71,19 +71,25 @@ public class InteractableObject : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.F))
             {
                 // 金額が1以上設定されている場合は支払い判定を行う
-                if (cost > 0)
+                if (costType != CostType.Free)
                 {
-                    if (player == null)
+                    if (player == null || p_date == null)
                     {
                         Debug.LogWarning("InteractableObjectにPlayerが設定されていません！");
                         return;
                     }
 
-                    // お金が足りなければ失敗イベントを呼んで中断
-                    if (!player.MinusScore(cost))
+                    // 選択された項目に応じた金額を PlayerDateManager から取得
+                    int actualCost = p_date.GetCost(costType);
+
+                    if (actualCost > 0)
                     {
-                        onNotEnoughMoney.Invoke();
-                        return;
+                        // お金が足りなければ失敗イベントを呼んで中断
+                        if (!player.MinusScore(actualCost))
+                        {
+                            onNotEnoughMoney.Invoke();
+                            return;
+                        }
                     }
                 }
 
@@ -126,9 +132,10 @@ public class InteractableObject : MonoBehaviour
         {
             isPlayerInRange = true;
             // InspectorでPlayerを入れ忘れても、触れた相手から自動取得する保険
-            if (player == null)
+            if (player == null )
             {
                 player = other.GetComponentInParent<Player>();
+                p_date = other.GetComponentInParent<PlayerDateManager>();
             }
         }
     }

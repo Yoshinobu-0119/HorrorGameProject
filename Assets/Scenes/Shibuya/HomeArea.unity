@@ -280,7 +280,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 15
   player: {fileID: 0}
-  cost: 0
+  p_date: {fileID: 0}
+  costType: 0
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -642,7 +643,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 15
   player: {fileID: 0}
-  cost: 10000
+  p_date: {fileID: 0}
+  costType: 4
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -1447,7 +1449,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 20
   player: {fileID: 0}
-  cost: 2500
+  p_date: {fileID: 0}
+  costType: 1
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -1921,7 +1924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oneTimeOnly: 1
   player: {fileID: 0}
-  requiredScore: 6000
+  clearcost: 1
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -2107,7 +2110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oneTimeOnly: 1
   player: {fileID: 0}
-  requiredScore: 0
+  clearcost: 0
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -2586,7 +2589,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oneTimeOnly: 1
   player: {fileID: 0}
-  requiredScore: 0
+  clearcost: 0
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -2855,7 +2858,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 15
   player: {fileID: 0}
-  cost: 0
+  p_date: {fileID: 0}
+  costType: 0
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -4248,7 +4252,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 20
   player: {fileID: 0}
-  cost: 2000
+  p_date: {fileID: 0}
+  costType: 2
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -5146,7 +5151,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 15
   player: {fileID: 0}
-  cost: 0
+  p_date: {fileID: 0}
+  costType: 0
   onInteract:
     m_PersistentCalls:
       m_Calls:
@@ -5909,7 +5915,8 @@ MonoBehaviour:
   requireLookAt: 1
   lookAngleThreshold: 20
   player: {fileID: 0}
-  cost: 1500
+  p_date: {fileID: 0}
+  costType: 3
   onInteract:
     m_PersistentCalls:
       m_Calls:

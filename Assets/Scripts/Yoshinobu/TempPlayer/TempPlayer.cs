@@ -18,8 +18,10 @@ public class PlayerController : MonoBehaviour
     public float jumpPow = 5.0f;
     public float acceleration = 20f;
     public float deceleration = 25f;
+    public float slopeStickForce = 10f;
     private Vector3 moveVelocity;
     private float verticalVelocity;
+    private bool isJumping;
 
     [Header("カメラ")]
     public Vector2 camDirection;
@@ -64,6 +66,11 @@ public class PlayerController : MonoBehaviour
         Vector3 finalMove = moveVelocity;
         finalMove.y = verticalVelocity;
         characterController.Move(finalMove * Time.deltaTime);
+
+        if (characterController.isGrounded && verticalVelocity <= 0f)
+        {
+            isJumping = false;
+        }
     }
 
     public void PlayerMovement()
@@ -110,13 +117,37 @@ public class PlayerController : MonoBehaviour
     {
         if (characterController.isGrounded)
         {
-            if (verticalVelocity < 0) verticalVelocity = -2f;
-            if (jump.WasPressedThisFrame()) verticalVelocity = Mathf.Sqrt(jumpPow * 2f * gravity);
+            // ジャンプ入力があった瞬間
+            if (jump.WasPressedThisFrame())
+            {
+                verticalVelocity = Mathf.Sqrt(jumpPow * 2f * gravity);
+                isJumping = true;
+            }
+            else if (!isJumping)
+            {
+                verticalVelocity = (moveVelocity.sqrMagnitude > 0.01f) ? -slopeStickForce : -2f;
+            }
         }
         else
         {
-            verticalVelocity -= gravity * Time.deltaTime;
+            //坂を下り始めて一瞬浮いた（isGroundedがfalseになった）場合でも、ジャンプ中でなければ即座に下へ引き戻す
+            if (!isJumping && verticalVelocity < 0f && IsGroundBelow())
+            {
+                verticalVelocity = -slopeStickForce;
+            }
+            else
+            {
+                verticalVelocity -= gravity * Time.deltaTime;
+            }
         }
+    }
+
+    // ★追加：足元のすぐ近くに地面（坂）があるかを判定するメソッド
+    private bool IsGroundBelow()
+    {
+        // カプセルの底面付近から真下に短いRayを飛ばす
+        float rayLength = (characterController.height * 0.5f) + characterController.skinWidth + 0.5f;
+        return Physics.Raycast(transform.position, Vector3.down, rayLength);
     }
 
     /// <summary>

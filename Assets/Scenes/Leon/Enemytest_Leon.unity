@@ -162,9 +162,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f5134f52962a684eb42f20cfa92e505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
+  enemySettings:
+  - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
+    spawnCount: 1
+  - enemyPrefab: {fileID: 0}
+    spawnCount: 0
   player: {fileID: 1525189530}
-  spawnCount: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1600

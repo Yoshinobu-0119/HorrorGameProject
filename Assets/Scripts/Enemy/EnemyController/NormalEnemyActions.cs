@@ -14,6 +14,12 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
     [Header("ë{çıê›íË")]
     [SerializeField] private float searchDuration = 5f;
 
+    [Header("çUåÇê›íË")]
+    [SerializeField] private float attackRange = 2f;
+    [SerializeField] private float windupTime = 0.5f;
+    [SerializeField] private float activeTime = 0.2f;
+    [SerializeField] private float recoveryTime = 1f;
+
     private EnemyBrain brain;
     private EnemySensor sensor;
     private IEnemyMovement movement;
@@ -29,6 +35,19 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
 
     public void RegisterActions(Transform player)
     {
+        AttackAction attack = new AttackAction(
+            movement,
+            sensor,
+            transform,
+            player,
+            attackRange,
+            windupTime,
+            activeTime,
+            recoveryTime
+            );
+
+        brain.RegisterAction(attack);
+
         if (actionsRegistered)
             return;
 

@@ -7,6 +7,6 @@ public class PlayerMarkerRotetion : MonoBehaviour
     private void Update()
     {
         //マーカーとプレイヤーの回転を同期させる
-        transform.rotation = Quaternion.Euler(0, targetObject.transform.eulerAngles.y, 0);
+        transform.rotation = Quaternion.Euler(0, 0, -targetObject.transform.eulerAngles.y);
     }
 }

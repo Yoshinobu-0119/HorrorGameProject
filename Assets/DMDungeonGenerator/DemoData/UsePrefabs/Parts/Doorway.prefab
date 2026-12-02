@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 1464022014031766702}
   - component: {fileID: 8531500688567129299}
   - component: {fileID: 4163097546512960235}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: Minimapwall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 7518038685907366409}
   - component: {fileID: 4605806059239428734}
   - component: {fileID: 1358591396949614725}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: Minimapwall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

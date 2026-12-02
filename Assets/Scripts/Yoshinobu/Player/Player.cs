@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerController playerController; // 選択スロット取得用
     [SerializeField] private Transform attackOrigin; // カメラや銃口の位置
     [SerializeField] private AudioSource audioSource;
+    public Transform AttackOrigin => attackOrigin;
 
 
     [Header("インタラクト設定")]
@@ -224,16 +225,6 @@ public class Player : MonoBehaviour
     {
         p_date.currentHp = Mathf.Min(p_date.currentHp + amount, p_date.maxHp);
         Debug.Log($"HP回復: {amount} / 現在HP: {p_date.currentHp}");
-    }
-
-    public void PerformRangedAttack(int damage, float range, GameObject bulletPrefab)
-    {
-        Debug.Log($"[銃] 威力: {damage} / 射程: {range}");
-        Ray ray = new Ray(attackOrigin.position, attackOrigin.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, range))
-        {
-            Debug.Log($"着弾: {hit.collider.name}");
-        }
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)

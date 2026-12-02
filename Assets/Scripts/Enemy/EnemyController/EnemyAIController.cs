@@ -53,8 +53,6 @@ public class EnemyAIController : MonoBehaviour
         //“GŒÅ—L‚Ìs“®‚ğ“o˜^
         actionRegistrar.RegisterActions(player);
         IsInitialized = true;
-
-        Debug.Log("“GAI‰Šú‰»Š®—¹");
     }
 
     public void StartAI()
@@ -77,7 +75,6 @@ public class EnemyAIController : MonoBehaviour
 
         sensor.enabled = true;
         brain.StartBrain();
-        Debug.Log("“GAI‹N“®");
     }
 
     public void StopAI()
@@ -88,8 +85,5 @@ public class EnemyAIController : MonoBehaviour
         {
             movement.Stop();
         }
-
-        //’â~’†‚Íõ“G‚à’â~
-        Debug.Log("“GAI’â~");
     }
 }

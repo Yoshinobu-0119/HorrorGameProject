@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using System;
@@ -104,6 +103,7 @@ namespace DMDungeonGenerator
 
         private NavMeshSurface navMeshSurface;
         [SerializeField] private EnemySpawner enemySpawner;
+        [SerializeField] private TreasureCreateManager treasureCreateManager;
 
 
         private void Awake()
@@ -1030,6 +1030,9 @@ namespace DMDungeonGenerator
 
             navMeshSurface.BuildNavMesh();
             enemySpawner.SpawnEnemies();
+
+            treasureCreateManager.ResetTreasures();
+            treasureCreateManager.TreasureCreate();
 
             //let the user hook in here once it's all done
             if (OnComplete != null) OnComplete(this);

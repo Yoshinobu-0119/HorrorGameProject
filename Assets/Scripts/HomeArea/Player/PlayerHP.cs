@@ -1,0 +1,50 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerHP : MonoBehaviour
+{
+    [Header("参照するステータススクリプト")]
+    [SerializeField] public PlayerDateManager p_date;
+
+    [Header("HPバーUI設定")]
+    public Image imgHP;
+
+    [Header("スコアUI設定")]
+    public TextMeshProUGUI scoreText;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        p_date = FindFirstObjectByType<PlayerDateManager>();
+
+        if (p_date != null)
+        {
+            UpdateUI();
+        }
+        else
+        {
+            Debug.LogWarning("StatusManagerが見つかりませんでした！");
+        }
+    }
+
+    void Update()
+    {
+        if (p_date == null) return;
+        UpdateUI();
+    }
+
+    public void UpdateUI()
+    {
+        if (imgHP != null && p_date.maxHp > 0f)
+        {
+            // ゲージの長さ（0.0 ～ 1.0）を反映
+            imgHP.fillAmount = p_date.currentHp / p_date.maxHp;
+        }
+
+
+        if (scoreText != null)
+        {
+            scoreText.text = "$" + p_date.goldscore.ToString();
+        }
+    }
+}

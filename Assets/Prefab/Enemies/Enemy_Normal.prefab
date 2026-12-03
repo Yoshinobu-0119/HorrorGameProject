@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 772970290722828890}
   - component: {fileID: 8727191195680539927}
   - component: {fileID: 4534775071455431049}
+  - component: {fileID: 5793266671344426900}
   m_Layer: 10
   m_Name: Enemy_Normal
   m_TagString: Untagged
@@ -342,6 +343,19 @@ MonoBehaviour:
   recoveryTime: 1
   attackHitbox: {fileID: 5322175309076241527}
   attackDamage: 10
+--- !u!114 &5793266671344426900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4568677476374615201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c189bffff85bec41adf2a703a484e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseStats: {fileID: 11400000, guid: 97757cab2d9327d4bb476b0eee15f7a8, type: 2}
 --- !u!1 &7682459943338586121
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,7 +3,11 @@ using UnityEngine.SceneManagement;
 
 public class JudgeEyes : MonoBehaviour
 {
-
+    public  void LevelUp()
+    {
+        PlayerDateManager p_date = FindFirstObjectByType<PlayerDateManager>();
+        p_date.StageLevelUp();
+    }
     public void SceneNext(string NextScene)
     {
         SceneManager.LoadScene(NextScene);

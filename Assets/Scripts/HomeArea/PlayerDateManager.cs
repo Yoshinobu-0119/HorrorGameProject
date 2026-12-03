@@ -37,6 +37,8 @@ public class PlayerDateManager : MonoBehaviour
     [Header("必要スコア条件設定")]
     [SerializeField] public int check = 5000;
 
+    [Header("ステージの探索回数（レベル）カウント")]
+    [SerializeField] public int stagelvl = 1;
     public int GetCost(CostType type)
     {
         switch (type)
@@ -68,5 +70,37 @@ public class PlayerDateManager : MonoBehaviour
                 return 0;
         }
 
+    }
+
+    //HP加減処理
+    public void HealthHeal(float heal)
+    {
+        currentHp = Mathf.Min(currentHp + heal, maxHp);
+        Debug.Log($"HP回復: {heal} / 現在HP: {currentHp}");
+    }
+    public void HealthDamege(float damage)
+    {
+        currentHp = Mathf.Max(currentHp - damage, 0);
+        Debug.Log($"ダメージを受けた: {damage} / 現在HP: {currentHp}");
+    }
+
+
+    //スコア加減処理
+    public void UpGoldScore(int score)
+    {
+        goldscore += score;
+        Debug.Log($"宝の金額: {score}/現在の金額:{goldscore}");
+    }
+    public void PayGoldScore(int score)
+    {
+        goldscore -= score;
+        Debug.Log($"引かれる金額: {score}/現在の金額:{goldscore}");
+    }
+
+    //ステージレベル上げの処理
+    public void StageLevelUp()
+    {
+        stagelvl++;
+        Debug.Log($"レベルアップ！ 現在のレベル: {stagelvl}");
     }
 }

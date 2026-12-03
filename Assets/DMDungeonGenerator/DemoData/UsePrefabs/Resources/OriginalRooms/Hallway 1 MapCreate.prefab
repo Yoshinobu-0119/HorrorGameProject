@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 6170331955615319383}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.00000044277732, y: -0.045564923, z: -0.00018019229}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -221,6 +221,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1913058778563761073, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
+      objectReference: {fileID: 0}
     - target: {fileID: 1924481349289990805, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
       propertyPath: m_Layer
       value: 12
@@ -269,6 +273,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4638729236509886587, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
+      objectReference: {fileID: 0}
     - target: {fileID: 5991047153711418730, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -277,9 +285,25 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 12
       objectReference: {fileID: 0}
+    - target: {fileID: 6566917825040746839, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
+      objectReference: {fileID: 0}
     - target: {fileID: 8253573908122011097, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
       propertyPath: m_Name
       value: Hallway 1 MapCreate
+      objectReference: {fileID: 0}
+    - target: {fileID: 8516867626672362149, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
+      objectReference: {fileID: 0}
+    - target: {fileID: 9096626351756425200, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
+      objectReference: {fileID: 0}
+    - target: {fileID: 9208490694963989085, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0215
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

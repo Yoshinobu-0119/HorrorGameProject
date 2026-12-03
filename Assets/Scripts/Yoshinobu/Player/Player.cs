@@ -227,6 +227,12 @@ public class Player : MonoBehaviour
         Debug.Log($"HP回復: {amount} / 現在HP: {p_date.currentHp}");
     }
 
+    public void Damage(float amount)
+    {
+        p_date.currentHp = Mathf.Max(p_date.currentHp - amount, 0);
+        Debug.Log($"ダメージを受けた: {amount} / 現在HP: {p_date.currentHp}");
+    }
+
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)
     {
         Debug.Log($"[ナイフ] 威力: {damage} / 範囲: {radius}");

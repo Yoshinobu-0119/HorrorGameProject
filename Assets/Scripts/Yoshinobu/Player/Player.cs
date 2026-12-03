@@ -218,19 +218,15 @@ public class Player : MonoBehaviour
         }
     }
 
-
-
     // 各アクションから呼び出される具体的な受け皿ロジック
     public void Heal(float amount)
     {
-        p_date.currentHp = Mathf.Min(p_date.currentHp + amount, p_date.maxHp);
-        Debug.Log($"HP回復: {amount} / 現在HP: {p_date.currentHp}");
+        p_date.HealthHeal(amount);
     }
 
     public void Damage(float amount)
     {
-        p_date.currentHp = Mathf.Max(p_date.currentHp - amount, 0);
-        Debug.Log($"ダメージを受けた: {amount} / 現在HP: {p_date.currentHp}");
+        p_date.HealthDamege(amount);
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)
@@ -248,16 +244,14 @@ public class Player : MonoBehaviour
 
     public void PlusScore(int p_score)
     {
-        p_date.goldscore += p_score;
-        Debug.Log($"宝の金額: {p_score}/現在の金額:{p_date.goldscore}");
+        p_date.UpGoldScore(p_score);
     }
 
     public bool MinusScore(int m_score)
     {
         if (p_date.goldscore >= m_score)
         {
-            p_date.goldscore -= m_score;
-            Debug.Log($"引かれる金額: {m_score}/現在の金額:{p_date.goldscore}");
+            p_date.PayGoldScore(m_score);
             return true;
         }
         else

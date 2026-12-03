@@ -12,6 +12,9 @@ public class PlayerHP : MonoBehaviour
 
     [Header("スコアUI設定")]
     public TextMeshProUGUI scoreText;
+
+    [Header("危険度レベル")]
+    public TextMeshProUGUI lvlText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -45,6 +48,11 @@ public class PlayerHP : MonoBehaviour
         if (scoreText != null)
         {
             scoreText.text = "$" + p_date.goldscore.ToString();
+        }
+
+        if(lvlText != null)
+        {
+            lvlText.text = p_date.stagelvl.ToString();
         }
     }
 }

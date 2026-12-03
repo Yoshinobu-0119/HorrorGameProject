@@ -7,6 +7,7 @@ public class AttackAction : IEnemyAction
 
     private readonly IEnemyMovement movement;
     private readonly EnemySensor sensor;
+    private readonly EnemyAttackHitbox hitbox;
 
     private readonly Transform enemy;
     private readonly Transform player;
@@ -16,6 +17,8 @@ public class AttackAction : IEnemyAction
     private readonly float windupTime;
     private readonly float activeTime;
     private readonly float recoveryTime;
+    //‰¼‚ÌUŒ‚—Í
+    private readonly float attackDamage;
 
     //Œ»İ‚ÌUŒ‚ó‘Ô
     private AttackPhase phase = AttackPhase.Idle;
@@ -33,7 +36,9 @@ public class AttackAction : IEnemyAction
         float attackRange,
         float windupTime,
         float activeTime,
-        float recoveryTime)
+        float recoveryTime,
+        EnemyAttackHitbox hitbox,
+        float attackDamage)
     {
         this.movement = movement;
         this.sensor = sensor;
@@ -43,6 +48,8 @@ public class AttackAction : IEnemyAction
         this.windupTime = windupTime;
         this.activeTime = activeTime;
         this.recoveryTime = recoveryTime;
+        this.hitbox = hitbox;
+        this.attackDamage = attackDamage;
     }
 
     //UŒ‚‰Â”\‚©”»’è
@@ -74,6 +81,7 @@ public class AttackAction : IEnemyAction
     {
         if (player == null)
         {
+            hitbox.EndAttack();
             isAttacking = false;
             phase = AttackPhase.Idle;
             return;
@@ -97,16 +105,22 @@ public class AttackAction : IEnemyAction
                 if (phaseTimer >= windupTime)
                 {
                     ChangePhase(AttackPhase.Active);
+                    hitbox.BeginAttack(attackDamage);
                     Debug.Log("UŒ‚”»’èŠJn");
                 }
                 break;
             case AttackPhase.Active:
                 if (phaseTimer >= activeTime)
                 {
+                    hitbox.EndAttack();
                     ChangePhase(AttackPhase.Recovery);
                     Debug.Log("UŒ‚”»’èI—¹‚µ‚ÄAd’¼’†");
                 }
-                break;
+                else
+                {
+                    hitbox.CheckHit();
+                }
+                    break;
             case AttackPhase.Recovery:
                 if (phaseTimer >= recoveryTime)
                 {
@@ -121,6 +135,8 @@ public class AttackAction : IEnemyAction
     //UŒ‚s“®I—¹‚©’†’f
     public void Exit()
     {
+        hitbox.EndAttack();
+
         isAttacking = false;
         phaseTimer = 0f;
         phase = AttackPhase.Idle;

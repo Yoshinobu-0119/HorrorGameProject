@@ -5,7 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyBrain))]
 [RequireComponent(typeof(EnemySensor))]
 [RequireComponent(typeof(NavMeshEnemyMovement))]
-public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
+[RequireComponent(typeof(EnemyStats))]
+public class NormalEnemyActions : MonoBehaviour, IEnemyActionRegistrar
 {
     [Header("èÑâÒê›íË")]
     [SerializeField] private float patrolRadius = 10f;
@@ -14,20 +15,14 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
     [Header("ë{çıê›íË")]
     [SerializeField] private float searchDuration = 5f;
 
-    [Header("çUåÇê›íË")]
-    [SerializeField] private float attackRange = 2f;
-    [SerializeField] private float windupTime = 0.5f;
-    [SerializeField] private float activeTime = 0.2f;
-    [SerializeField] private float recoveryTime = 1f;
-
     [Header("çUåÇîªíËê›íË")]
     [SerializeField] private EnemyAttackHitbox attackHitbox;
-    [Min(0f)]
-    [SerializeField] private float attackDamage = 10f;
 
     private EnemyBrain brain;
     private EnemySensor sensor;
     private IEnemyMovement movement;
+
+    private EnemyStats stats;
 
     private bool actionsRegistered;
 
@@ -36,10 +31,14 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
         brain = GetComponent<EnemyBrain>();
         sensor = GetComponent<EnemySensor>();
         movement = GetComponent<NavMeshEnemyMovement>();
+        stats = GetComponent<EnemyStats>();
     }
 
     public void RegisterActions(Transform player)
     {
+        if (actionsRegistered) { return; }
+        if (stats == null || !stats.IsInitialized) { return; }
+
         if (attackHitbox != null)
         {
             AttackAction attack = new AttackAction(
@@ -47,12 +46,12 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
                 sensor,
                 transform,
                 player,
-                attackRange,
-                windupTime,
-                activeTime,
-                recoveryTime,
+                stats.AttackRange,
+                stats.WindupTime,
+                stats.ActiveTime,
+                stats.RecoveryTime,
                 attackHitbox,
-                attackDamage
+                stats.AttackDamage
                 );
 
             brain.RegisterAction(attack);
@@ -61,8 +60,6 @@ public class EnemyTestController : MonoBehaviour, IEnemyActionRegistrar
         {
             Debug.LogError("çUåÇHitboxÇ™ê›íËÇ≥ÇÍÇƒÇ¢Ç‹ÇπÇÒ");
         }
-
-        if (actionsRegistered) { return; }
 
         PatrolAction patrol = new PatrolAction(
             movement,

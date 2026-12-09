@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   attackDamage: 10
-  moveSpeed: 3.5
+  moveSpeed: 10
   detectionRange: 10
-  detectionAngle: 40
+  detectionAngle: 80
   attackRange: 2
   windupTime: 0.5
   activeTime: 0.2

@@ -37,6 +37,13 @@ public class EnemySensor : MonoBehaviour
         LastKnownPosition = Vector3.zero;
     }
 
+    public void ApplyStats(EnemyStats stats)
+    {
+        if (stats == null || !stats.IsInitialized) { return; }
+
+        viewDistance = stats.DetectionRange;
+        viewAngle = stats.DetectionAngle;
+    }
     private void Update()
     {
         bool wasVisible = CanSeePlayer;
@@ -67,7 +74,7 @@ public class EnemySensor : MonoBehaviour
         if (Direction.magnitude > viewDistance) { return false; }
         //Ž‹–ìŠp”»’è
         float angle = Vector3.Angle(transform.forward, Direction);
-        if (angle < viewAngle / 2f) { return false; }
+        if (angle > viewAngle / 2f) { return false; }
         //ŽÕ•Á•¨”»’è
         if (Physics.Raycast(eyePosition, Direction.normalized,
             Direction.magnitude, obstacleMask))

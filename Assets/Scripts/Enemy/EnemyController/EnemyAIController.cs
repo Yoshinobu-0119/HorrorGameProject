@@ -5,6 +5,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(EnemySensor))]
 [RequireComponent(typeof(NavMeshEnemyMovement))]
 [RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(EnemyStats))]
 public class EnemyAIController : MonoBehaviour
 {
     private EnemyBrain brain;
@@ -12,6 +13,8 @@ public class EnemyAIController : MonoBehaviour
     private NavMeshEnemyMovement movement;
     private NavMeshAgent agent;
 
+    //ステータス管理
+    private EnemyStats stats;
     // 行動登録用インターフェース
     private IEnemyActionRegistrar actionRegistrar;
     public bool IsInitialized { get; private set; }
@@ -22,10 +25,12 @@ public class EnemyAIController : MonoBehaviour
         sensor = GetComponent<EnemySensor>();
         movement = GetComponent<NavMeshEnemyMovement>();
         agent = GetComponent<NavMeshAgent>();
+        stats = GetComponent<EnemyStats>();
 
         //敵の種類問わず行動登録用クラスを取得
         actionRegistrar =
             GetComponent<IEnemyActionRegistrar>();
+        sensor.enabled = false;
     }
 
     public void Initialize(Transform player)
@@ -47,12 +52,25 @@ public class EnemyAIController : MonoBehaviour
             return;
         }
 
+        //ステータスの初期化
+        stats.InitializeStats();
+        if (!stats.IsInitialized) { return; }
+        //ステータスを既存システムに反映
+        ApplyStats();
         //プレイヤー参照を設定
         sensor.SetPlayer(player);
-
         //敵固有の行動を登録
         actionRegistrar.RegisterActions(player);
         IsInitialized = true;
+    }
+
+    //ステータスをシステムに反映
+    private void ApplyStats()
+    {
+        //移動速度
+        agent.speed = stats.MoveSpeed;
+        //索敵能力
+        sensor.ApplyStats(stats);
     }
 
     public void StartAI()
@@ -80,6 +98,7 @@ public class EnemyAIController : MonoBehaviour
     public void StopAI()
     {
         brain.StopBrain();
+        sensor.enabled = false;
 
         if (agent.isActiveAndEnabled && agent.isOnNavMesh)
         {

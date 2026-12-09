@@ -36,6 +36,7 @@ public class PlayerDateManager : MonoBehaviour
 
     [Header("必要スコア条件設定")]
     [SerializeField] public int check = 5000;
+    [SerializeField] private int upcheck = 2500;
 
     [Header("ステージの探索回数（レベル）カウント")]
     [SerializeField] public int stagelvl = 1;
@@ -101,6 +102,7 @@ public class PlayerDateManager : MonoBehaviour
     public void StageLevelUp()
     {
         stagelvl++;
+        check += upcheck;
         Debug.Log($"レベルアップ！ 現在のレベル: {stagelvl}");
     }
 }

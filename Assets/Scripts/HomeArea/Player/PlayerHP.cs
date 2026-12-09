@@ -47,7 +47,7 @@ public class PlayerHP : MonoBehaviour
 
         if (scoreText != null)
         {
-            scoreText.text = "$" + p_date.goldscore.ToString();
+            scoreText.text = "$" + p_date.goldscore.ToString() + "/norma" + p_date.check.ToString();
         }
 
         if(lvlText != null)

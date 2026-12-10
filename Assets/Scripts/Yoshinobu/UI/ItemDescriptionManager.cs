@@ -11,7 +11,8 @@ public class ItemDescriptionManager : MonoBehaviour
 
     [Header("追従位置設定")]
     [SerializeField] private Vector2 cursorOffset = new Vector2(20f, -20f);
-    [SerializeField] private bool clampToScreen = true; // ★一時的にOFFにして挙動確認可能
+    [SerializeField] private float zOffset = -100f; // ★追加：3Dモデル(-20)やテキスト(-60)より手前に出すZ座標
+    [SerializeField] private bool clampToScreen = true;
     [SerializeField] private Vector2 screenPadding = new Vector2(16f, 16f);
 
     private RectTransform panelRect;
@@ -44,7 +45,12 @@ public class ItemDescriptionManager : MonoBehaviour
         if (itemDescriptionObject != null) itemDescriptionObject.text = data.itemDescription;
         if (itemSellValueObject != null) itemSellValueObject.text = data.baseSellValue.ToString();
 
-        if (descriptionPanel != null) descriptionPanel.SetActive(true);
+        if (descriptionPanel != null)
+        {
+            descriptionPanel.SetActive(true);
+            // ★追加：Hierarchy上でも最前面（一番下）に移動
+            descriptionPanel.transform.parent.SetAsLastSibling();
+        }
     }
 
     public void HideDescription()
@@ -80,7 +86,8 @@ public class ItemDescriptionManager : MonoBehaviour
                 if (minY < maxY) targetPos.y = Mathf.Clamp(targetPos.y, minY, maxY);
             }
 
-            Vector3 worldPos = canvasRect.TransformPoint(new Vector3(targetPos.x, targetPos.y, 0f));
+            // ★変更：Z座標に zOffset (-100f) を指定して3Dモデルよりカメラ側（手前）に配置
+            Vector3 worldPos = canvasRect.TransformPoint(new Vector3(targetPos.x, targetPos.y, zOffset));
             panelRect.position = worldPos;
         }
     }

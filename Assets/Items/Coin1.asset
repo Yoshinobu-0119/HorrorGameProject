@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Coin1
   m_EditorClassIdentifier: 
   id: 1
-  itemName: coin1
-  itemDescription: 
+  itemName: "\u91D1\u8CA8"
+  itemDescription: "\u91D1\u306E\u30B3\u30A4\u30F3\u3002\u96C6\u3081\u3066\u58F2\u308D\u3046"
   icon: {fileID: 0}
   itemModel: {fileID: 5075854595145230985, guid: 327e515ef0579104b95d79ce1fb51cc4, type: 3}
   offsetPos: {x: 0, y: 0, z: 0}

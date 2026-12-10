@@ -1308,8 +1308,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
+  m_sharedMaterial: {fileID: -782889984204352144, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2544,8 +2544,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: FUUUUUUU
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
+  m_sharedMaterial: {fileID: -782889984204352144, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5671,8 +5671,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: gomi dayo
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
+  m_sharedMaterial: {fileID: -782889984204352144, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6082,6 +6082,7 @@ MonoBehaviour:
   itemDescriptionObject: {fileID: 2863804588224764803}
   itemSellValueObject: {fileID: 7789944748227710397}
   cursorOffset: {x: 50, y: -50}
+  zOffset: -10
   clampToScreen: 1
   screenPadding: {x: 16, y: 16}
 --- !u!1 &6163618164360033651

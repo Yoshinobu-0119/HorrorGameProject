@@ -76,10 +76,6 @@ public class EnemyAttackHitbox : MonoBehaviour
             //ダメージを渡す★
             damageable.TakeDamage(attackDamage);
 
-            Debug.Log(
-                $"{target.name}に攻撃命中：" +
-                $"{attackDamage}ダメージ"
-                );
 
         }
     }

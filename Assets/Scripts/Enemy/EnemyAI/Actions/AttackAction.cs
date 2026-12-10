@@ -106,7 +106,6 @@ public class AttackAction : IEnemyAction
                 {
                     ChangePhase(AttackPhase.Active);
                     hitbox.BeginAttack(attackDamage);
-                    Debug.Log("攻撃判定開始");
                 }
                 break;
             case AttackPhase.Active:
@@ -114,7 +113,6 @@ public class AttackAction : IEnemyAction
                 {
                     hitbox.EndAttack();
                     ChangePhase(AttackPhase.Recovery);
-                    Debug.Log("攻撃判定終了して、硬直中");
                 }
                 else
                 {
@@ -126,7 +124,6 @@ public class AttackAction : IEnemyAction
                 {
                     ChangePhase(AttackPhase.Idle);
                     isAttacking = false;
-                    Debug.Log("攻撃行動終了");
                 }
                 break;
         }
@@ -151,7 +148,6 @@ public class AttackAction : IEnemyAction
         FacePlayer();
         isAttacking = true;
         ChangePhase(AttackPhase.Windup);
-        Debug.Log("予備動作開始");
     }
 
     //状態変更

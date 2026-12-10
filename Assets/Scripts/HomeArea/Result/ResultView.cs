@@ -1,14 +1,13 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI; // 標準のTextを使うために必要
 using UnityEngine.SceneManagement;
 
 public class ResultView : MonoBehaviour
 {
     [Header("UI参照")]
-    [SerializeField] private Text messageText; // 専用セリフ表示用
-    [SerializeField] private Text scoreText;
-    [SerializeField] private Text levelText;
+    [SerializeField] private TextMeshProUGUI messageText; // 専用セリフ表示用
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI levelText;
 
     void Start()
     {

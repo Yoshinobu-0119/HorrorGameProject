@@ -21,3 +21,9 @@ MonoBehaviour:
   windupTime: 0.5
   activeTime: 0.2
   recoveryTime: 1
+  healthGrowthRate: 0.2
+  attackGrowthRate: 0.1
+  speedGrowthRate: 0.03
+  detectionGrowthRate: 0.02
+  maxSpeedMultiplier: 2
+  maxDetectionMultiplier: 2

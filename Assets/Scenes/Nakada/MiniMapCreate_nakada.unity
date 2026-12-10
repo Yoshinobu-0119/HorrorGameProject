@@ -1099,6 +1099,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 3570110904373725278, guid: ff97215806e709846ad052e55a8d374a, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3570110904373725278, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}

@@ -460,6 +460,7 @@ MonoBehaviour:
   drawKeyLocksLabels: 0
   DungeonGraph: []
   enemySpawner: {fileID: 693933244}
+  treasureCreateManager: {fileID: 1508456570}
 --- !u!4 &503979817
 Transform:
   m_ObjectHideFlags: 0
@@ -715,12 +716,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f5134f52962a684eb42f20cfa92e505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
+  enemySettings:
+  - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
+    spawnCount: 100
+  - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
+    spawnCount: 100
   player: {fileID: 779674343}
-  spawnCount: 20
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 1600
+    m_Bits: 5696
   maxAttempts: 50
   sampleDistance: 0.5
   minPlayerDistance: 5
@@ -936,6 +940,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4399310634315358041, guid: ff97215806e709846ad052e55a8d374a, type: 3}
   m_PrefabInstance: {fileID: 779674337}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &954698019
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 52904578670609043, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1822549398987875986, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
+      propertyPath: m_Name
+      value: DifficultyManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 238b1fe8821829849bd5900091e1155f, type: 3}
 --- !u!1 &1162082881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1344,6 +1405,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   floorHeight: 7
+--- !u!1 &1508456569
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1508456571}
+  - component: {fileID: 1508456570}
+  m_Layer: 0
+  m_Name: TreasureCreateManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1508456570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508456569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3c7e833fe065e94ab92e2041bc8a92d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  treasurePrefab: {fileID: 1192433909840469458, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
+  treasureCount: 100
+--- !u!4 &1508456571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508456569}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1662387253
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,7 +1619,9 @@ SceneRoots:
   - {fileID: 1342530518}
   - {fileID: 317935233}
   - {fileID: 503979817}
+  - {fileID: 1508456571}
   - {fileID: 588975525}
   - {fileID: 693933245}
   - {fileID: 779674337}
   - {fileID: 1420551304}
+  - {fileID: 954698019}

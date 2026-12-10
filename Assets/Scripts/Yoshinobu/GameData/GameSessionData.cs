@@ -12,6 +12,8 @@ public class GameSessionData : MonoBehaviour
     public float MaxHp { get; private set; }
     public float CurrentHp { get; private set; }
     public int GoldScore { get; private set; }
+    public int CheckScore { get; private set; }
+    public int LevelStage { get; private set; }
     public ItemInstance[] SavedSlots { get; private set; }
 
     private void Awake()
@@ -31,11 +33,13 @@ public class GameSessionData : MonoBehaviour
     /// <summary>
     /// シーン遷移前（または随時）に現在の状態を保存する
     /// </summary>
-    public void SaveSession(float maxHp, float currentHp, int goldScore, ItemInstance[] currentSlots)
+    public void SaveSession(float maxHp, float currentHp, int goldScore, int check, int levelstage,  ItemInstance[] currentSlots)
     {
         MaxHp = maxHp;
         CurrentHp = currentHp;
         GoldScore = goldScore;
+        CheckScore = check;
+        LevelStage = levelstage;
 
         if (currentSlots != null)
         {

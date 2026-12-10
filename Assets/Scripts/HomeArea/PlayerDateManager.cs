@@ -46,15 +46,6 @@ public class PlayerDateManager : MonoBehaviour
     [Header("judgeEyesの関数を呼び出すためのスクリプト")]
     [SerializeField] private JudgeEyes eyes;
 
-    //仮アップデート（敵との攻撃処理が出来た場合削除！！）////////////
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.K))
-        {
-            HealthDamege(20); // 20ダメージ（お好みの数値に変更してください）
-        }
-    }
-    //---------------------------------------
 
 
     public int GetCost(CostType type)

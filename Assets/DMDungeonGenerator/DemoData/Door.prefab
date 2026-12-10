@@ -283,6 +283,42 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5159998
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.042999983
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7700043
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.045967598
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.70561105
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7056111
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.045967627
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 172.545
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026385739724981312, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
+      objectReference: {fileID: 0}
     - target: {fileID: 6631639798079760259, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -334,6 +370,42 @@ PrefabInstance:
     - target: {fileID: 7256906525491947552, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5160001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.08100003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7700064
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.03325399
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7063244
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7063244
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.03325399
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 185.391
+      objectReference: {fileID: 0}
+    - target: {fileID: 7626238282351447421, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 8566977777438603154, guid: 6f4acab1e5ab978448fc85d88ed0b7a3, type: 3}
       propertyPath: m_Name

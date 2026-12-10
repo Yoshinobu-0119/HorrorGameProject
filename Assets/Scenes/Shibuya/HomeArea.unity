@@ -5349,6 +5349,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1493401254081476495, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
+      propertyPath: m_text
+      value: "\u62BC\u3059[F]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 1493401254081476495, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
+    - target: {fileID: 1493401254081476495, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5062791734067105271, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5432,6 +5444,10 @@ PrefabInstance:
     - target: {fileID: 7515760058714400913, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
       propertyPath: m_Name
       value: InteractPromptUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 7515760058714400913, guid: 2e9bc5f566a1dc049bc1304cb68e2650, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

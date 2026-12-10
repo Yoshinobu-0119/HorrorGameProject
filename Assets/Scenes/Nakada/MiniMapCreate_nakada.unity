@@ -177,6 +177,7 @@ GameObject:
   - component: {fileID: 6134784}
   - component: {fileID: 6134783}
   - component: {fileID: 6134785}
+  - component: {fileID: 6134786}
   m_Layer: 0
   m_Name: Spot Light
   m_TagString: Untagged
@@ -232,9 +233,9 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 0
-  m_Color: {r: 0.6150943, g: 0.5698326, b: 0.5698326, a: 1}
-  m_Intensity: 100
-  m_Range: 20
+  m_Color: {r: 0.735849, g: 0.6095052, b: 0.6095052, a: 1}
+  m_Intensity: 150
+  m_Range: 100
   m_SpotAngle: 70
   m_InnerSpotAngle: 35
   m_CookieSize: 10
@@ -299,6 +300,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18d41bfeddf60244bcf8e77dbf49c45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &6134786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6134781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 454bb3d38aebcb14aa9ce2aca4fb4d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  searchDistance: 5
+  nearColor: {r: 0.30588236, g: 0.21960784, b: 0.20784314, a: 1}
+  defaltColor: {r: 0.7372549, g: 0.60784316, b: 0.60784316, a: 1}
 --- !u!1 &67697751 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4053137285005240111, guid: ff97215806e709846ad052e55a8d374a, type: 3}
@@ -939,7 +955,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemySettings:
   - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
-    spawnCount: 10
+    spawnCount: 0
   player: {fileID: 779674343}
   obstacleMask:
     serializedVersion: 2

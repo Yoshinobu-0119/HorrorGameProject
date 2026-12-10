@@ -13,7 +13,7 @@ public class PlayerHandLightONOFF : MonoBehaviour
     {
         if(Input.GetKeyDown(KeyCode.F))
         {
-            gameObject.SetActive(!gameObject.activeSelf);
+            playerHandLight.enabled = !playerHandLight.enabled;
         }
     }
 }

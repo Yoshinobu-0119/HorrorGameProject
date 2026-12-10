@@ -9463,7 +9463,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7948625290664734508, guid: 32651b55829717b44b9551b3ade00c9a, type: 3}
       propertyPath: maxSlots
-      value: 25
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 8401745486231929087, guid: 32651b55829717b44b9551b3ade00c9a, type: 3}
       propertyPath: m_Cameras.Array.size

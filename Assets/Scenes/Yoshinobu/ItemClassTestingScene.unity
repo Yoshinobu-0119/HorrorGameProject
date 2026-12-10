@@ -2327,7 +2327,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: maxItemAmount
-      value: 5
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
+      propertyPath: minItemAmount
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnInterval
@@ -2348,18 +2352,22 @@ PrefabInstance:
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[1].item
       value: 
-      objectReference: {fileID: 11400000, guid: ca6a5922a9542ec41a3e2cf4b572a4cf, type: 2}
+      objectReference: {fileID: 11400000, guid: 89e2ea7ce20d1c24ab4ecc051d046812, type: 2}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[2].item
       value: 
-      objectReference: {fileID: 11400000, guid: f052da4242e531a4b90b865145e5b2dc, type: 2}
+      objectReference: {fileID: 11400000, guid: b213a6d9dc27f2148b5f6431dd62fdbb, type: 2}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[3].item
       value: 
-      objectReference: {fileID: 11400000, guid: 96057a1ecbf0765419943af6d1de5814, type: 2}
+      objectReference: {fileID: 11400000, guid: b2496b6e5f6d15e4ea93e5e04d94d40d, type: 2}
+    - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
+      propertyPath: spawnItems.Array.data[0].spawnRate
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[1].maxAmount
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[1].minAmount
@@ -2367,11 +2375,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[1].spawnRate
-      value: 1
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[2].maxAmount
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[2].minAmount
@@ -2383,7 +2391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[3].maxAmount
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 359079647267383809, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
       propertyPath: spawnItems.Array.data[3].minAmount

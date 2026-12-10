@@ -363,7 +363,9 @@ public class MainGameUIManager : MonoBehaviour
                     slotModelInstances[i] = null;
                 }
 
-                if (hasItem && data.itemModel != null)
+                bool show3DModel = hasItem && data.itemModel != null && !data.useSpriteInInventory;
+
+                if (show3DModel)
                 {
                     if (slotIcons[i] != null) slotIcons[i].enabled = false;
                     slotModelInstances[i] = SpawnUIModel(data, slotModelRoots[i]);
@@ -639,7 +641,9 @@ public class MainGameUIManager : MonoBehaviour
                 heldModelInstance = null;
             }
 
-            if (hasHeld && data.itemModel != null)
+            bool show3DModel = hasHeld && data.itemModel != null && !data.useSpriteInInventory;
+
+            if (show3DModel)
             {
                 if (heldItemIcon != null) heldItemIcon.enabled = false;
                 Transform parent = heldItemModelRoot != null ? heldItemModelRoot : heldItemRoot;

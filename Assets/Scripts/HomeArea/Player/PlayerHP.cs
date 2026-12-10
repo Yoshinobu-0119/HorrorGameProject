@@ -47,12 +47,12 @@ public class PlayerHP : MonoBehaviour
 
         if (scoreText != null)
         {
-            scoreText.text = "$" + p_date.goldscore.ToString() + "/norma" + p_date.check.ToString();
+            scoreText.text = "$" + p_date.goldscore.ToString() + "/" + p_date.check.ToString();
         }
 
         if(lvlText != null)
         {
-            lvlText.text = p_date.stagelvl.ToString();
+            lvlText.text = "ŠëŒ¯“xƒŒƒxƒ‹@[" + p_date.stagelvl.ToString() + "]";
         }
     }
 }

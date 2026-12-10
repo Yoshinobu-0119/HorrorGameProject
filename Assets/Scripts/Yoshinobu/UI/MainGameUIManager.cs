@@ -47,6 +47,9 @@ public class MainGameUIManager : MonoBehaviour
     private bool wasNavigating = false;
     private bool isUsingGamepadInUI = false; // UI上で最後に使われたデバイス判定
 
+    [Header("アイテムの説明関連")]
+    [SerializeField] ItemDescriptionManager itemDescription;
+
     // キャッシュ
     private Image[] slotIcons;
     private TextMeshProUGUI[] slotAmountTexts;
@@ -440,10 +443,12 @@ public class MainGameUIManager : MonoBehaviour
     {
         if (!isInventoryOpen) return;
         hoveredSlotIndex = index;
+        itemDescription.isVisible = true;
     }
 
     public void OnSlotHoverExit(int index)
     {
+        itemDescription.isVisible = false;
         if (hoveredSlotIndex == index)
         {
             hoveredSlotIndex = -1;
@@ -457,7 +462,7 @@ public class MainGameUIManager : MonoBehaviour
     {
         if (!isInventoryOpen || inventory == null) return;
         if (draggingFromIndex != -1) return; // ドラッグ直後の誤発火防止
-
+        itemDescription.isVisible = false;
         bool isShift = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
         ItemInstance slotItem = inventory.GetItem(index);
 
@@ -618,6 +623,10 @@ public class MainGameUIManager : MonoBehaviour
         if (heldCachedData != data)
         {
             heldCachedData = data;
+            //追加：ItemDescriptionManagerにアイテムデータ送信
+            itemDescription.itemData = data;
+            itemDescription.UpdateDescriptionPanel();
+
             if (heldModelInstance != null)
             {
                 Destroy(heldModelInstance);

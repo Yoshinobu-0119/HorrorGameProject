@@ -19,8 +19,8 @@ MonoBehaviour:
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 50, y: 50, z: 50}
   offsetRotation: {x: 0, y: 0, z: 90}
-  baseSellValue: 10
-  maxStackSize: 10
+  baseSellValue: 5
+  maxStackSize: 64
   useSound: {fileID: 0}
   executeDuration: 0
   reduceAmountOnUse: 0

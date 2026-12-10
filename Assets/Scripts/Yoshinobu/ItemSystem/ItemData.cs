@@ -12,6 +12,8 @@ public class ItemData : ScriptableObject
     public string id;
     [Tooltip("アイテム名\n型 : string")]
     public string itemName;
+    [Tooltip("アイテムの説明\n型 : string")]
+    public string itemDescription;
     [Tooltip("アイテムのアイコン画像\n型 : Sprite")]
     public Sprite icon;
     [Tooltip("アイテムの3Dモデル\n何も入れない場合はSpriteを使用する。\n型 : GameObject")]

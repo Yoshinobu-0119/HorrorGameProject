@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6083494052552416868}
   - component: {fileID: 4350598923254339263}
   m_Layer: 0
-  m_Name: TreasureMarker
+  m_Name: WeaponMarker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a76f8f36cf8a8a4289e7cb0dff94bb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <treasureType>k__BackingField: 1
 --- !u!33 &6083494052552416868
 MeshFilter:
   m_ObjectHideFlags: 0

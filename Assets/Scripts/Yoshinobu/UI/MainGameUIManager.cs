@@ -149,6 +149,7 @@ public class MainGameUIManager : MonoBehaviour
                     // 通常時は滑らかなアニメーションで移動
                     MoveSelectedIndicator(targetIndex);
                     lastSelectedIndex = targetIndex;
+                    UpdateItemDescription(); // コントローラー等で選択先が変わったら説明更新
                 }
             }
 
@@ -160,8 +161,8 @@ public class MainGameUIManager : MonoBehaviour
             int targetIndex = playerController != null ? playerController.SelectedSlotIndex : 0;
             if (targetIndex != lastSelectedIndex && targetIndex >= 0 && targetIndex < itemSlotsPos.Length)
             {
-                // ★ホイール等でスロットが切り替わった瞬間、
-                //   前回のホットバー位置（本来の起点）が有効ならそこへ一瞬で合わせてから移動を開始する
+                // ホイール等でスロットが切り替わった瞬間、
+                // 前回のホットバー位置（本来の起点）が有効ならそこへ一瞬で合わせてから移動を開始する
                 if (lastSelectedIndex >= 0 && lastSelectedIndex < inventory.MaxScrollSlots)
                 {
                     SnapSelectedIndicator(lastSelectedIndex);
@@ -170,9 +171,9 @@ public class MainGameUIManager : MonoBehaviour
                 MoveSelectedIndicator(targetIndex);
                 lastSelectedIndex = targetIndex;
             }
-        }
+        } // ← ここで if (isInventoryOpen) ... else ... のブロックを閉じる！
 
-        // 2. 掴んでいるアイテムの追従位置（★スクリーン座標→ワールド座標変換に対応）
+        // 2. 掴んでいるアイテムの追従位置（スクリーン座標→ワールド座標変換に対応）
         if (heldItem != null && heldItemRoot != null)
         {
             if (isUsingGamepadInUI && lastHoveredInInventory >= 0 && lastHoveredInInventory < itemSlotsPos.Length)
@@ -201,6 +202,12 @@ public class MainGameUIManager : MonoBehaviour
         if (isInventoryOpen && Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
         {
             HandleInventoryDropInput();
+        }
+
+        // 4. アイテム説明パネルのカーソル追従更新
+        if (isInventoryOpen && itemDescription != null)
+        {
+            UpdateDescriptionPosition();
         }
     }
 
@@ -243,6 +250,7 @@ public class MainGameUIManager : MonoBehaviour
             // 開いた瞬間に選択枠を即座に初期ターゲットへ合わせる
             lastSelectedIndex = lastHoveredInInventory;
             SnapSelectedIndicator(lastHoveredInInventory);
+            UpdateItemDescription();
         }
         else
         {
@@ -250,6 +258,7 @@ public class MainGameUIManager : MonoBehaviour
             ReturnHeldItemToInventory();
             hoveredSlotIndex = -1;
             draggingFromIndex = -1;
+            if (itemDescription != null) itemDescription.HideDescription();
 
             // 閉じた瞬間にホットバーの選択スロットへ即座に戻す
             int hotbarIndex = playerController != null ? playerController.SelectedSlotIndex : 0;
@@ -443,15 +452,15 @@ public class MainGameUIManager : MonoBehaviour
     {
         if (!isInventoryOpen) return;
         hoveredSlotIndex = index;
-        itemDescription.isVisible = true;
+        UpdateItemDescription();
     }
 
     public void OnSlotHoverExit(int index)
     {
-        itemDescription.isVisible = false;
         if (hoveredSlotIndex == index)
         {
             hoveredSlotIndex = -1;
+            UpdateItemDescription(); //カーソルが外れたら非表示にする
         }
     }
 
@@ -462,7 +471,6 @@ public class MainGameUIManager : MonoBehaviour
     {
         if (!isInventoryOpen || inventory == null) return;
         if (draggingFromIndex != -1) return; // ドラッグ直後の誤発火防止
-        itemDescription.isVisible = false;
         bool isShift = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
         ItemInstance slotItem = inventory.GetItem(index);
 
@@ -623,9 +631,7 @@ public class MainGameUIManager : MonoBehaviour
         if (heldCachedData != data)
         {
             heldCachedData = data;
-            //追加：ItemDescriptionManagerにアイテムデータ送信
-            itemDescription.itemData = data;
-            itemDescription.UpdateDescriptionPanel();
+            UpdateItemDescription(); //変更：掴んだ時・置いた時の説明更新
 
             if (heldModelInstance != null)
             {
@@ -895,5 +901,66 @@ public class MainGameUIManager : MonoBehaviour
         if (selectPosHandle.IsActive()) selectPosHandle.Cancel();
         if (selectScaleHandle.IsActive()) selectScaleHandle.Cancel();
         if (panelMoveHandle.IsActive()) panelMoveHandle.Cancel();
+    }
+
+    /// <summary>
+    /// 現在の状況（掴み中 / ホバー中 / コントローラー選択中）に応じてアイテム説明を更新する
+    /// </summary>
+    private void UpdateItemDescription()
+    {
+        if (itemDescription == null) return;
+
+        if (!isInventoryOpen)
+        {
+            itemDescription.HideDescription();
+            return;
+        }
+
+        if (heldItem != null && heldItem.data != null)
+        {
+            itemDescription.ShowDescription(heldItem.data);
+            UpdateDescriptionPosition(); // ★追加：表示した瞬間に位置確定
+            return;
+        }
+
+        int targetIndex = isUsingGamepadInUI ? lastHoveredInInventory : hoveredSlotIndex;
+
+        if (inventory != null && targetIndex >= 0 && targetIndex < itemSlotsPos.Length)
+        {
+            ItemInstance slotItem = inventory.GetItem(targetIndex);
+            if (slotItem != null && slotItem.data != null && slotItem.amount > 0)
+            {
+                itemDescription.ShowDescription(slotItem.data);
+                UpdateDescriptionPosition(); // ★追加：表示した瞬間に位置確定
+                return;
+            }
+        }
+
+        itemDescription.HideDescription();
+    }
+
+    /// <summary>
+    /// 現在の入力デバイスに応じたスクリーン座標を取得し、説明パネルの位置を更新する
+    /// </summary>
+    private void UpdateDescriptionPosition()
+    {
+        if (itemDescription == null) return;
+
+        if (isUsingGamepadInUI && lastHoveredInInventory >= 0 && lastHoveredInInventory < itemSlotsPos.Length)
+        {
+            // コントローラー操作時：選択中スロットのワールド座標をスクリーン座標に変換して渡す
+            Canvas rootCanvas = itemDescription.GetComponentInParent<Canvas>();
+            Camera uiCam = (rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+                ? rootCanvas.worldCamera
+                : null;
+
+            Vector2 slotScreenPos = RectTransformUtility.WorldToScreenPoint(uiCam, itemSlotsPos[lastHoveredInInventory].position);
+            itemDescription.UpdatePosition(slotScreenPos);
+        }
+        else if (Mouse.current != null)
+        {
+            // マウス操作時：現在のカーソル座標をそのまま渡す
+            itemDescription.UpdatePosition(Mouse.current.position.ReadValue());
+        }
     }
 }

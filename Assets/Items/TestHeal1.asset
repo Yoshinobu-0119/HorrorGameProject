@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   itemName: TestHeal
+  itemDescription: 'Test Heal Item
+
+    Apple Model'
   icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
   itemModel: {fileID: 919132149155446097, guid: 35018db7c1f6a864b80d6e868cc471a6, type: 3}
   offsetPos: {x: 0, y: 0, z: 0}

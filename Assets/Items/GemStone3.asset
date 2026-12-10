@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 5
   itemName: gemStone3
+  itemDescription: 
   icon: {fileID: 0}
   itemModel: {fileID: 3887917382249405818, guid: e1dd323c506dd954083d88e42b7a2618, type: 3}
   offsetPos: {x: 0, y: 0, z: 0}
-  offsetScale: {x: 1, y: 1, z: 1}
-  offsetRotation: {x: 0, y: 0, z: 0}
+  offsetScale: {x: 20, y: 20, z: 20}
+  offsetRotation: {x: 0, y: 0, z: 90}
   baseSellValue: 60
   maxStackSize: 64
   useSound: {fileID: 0}

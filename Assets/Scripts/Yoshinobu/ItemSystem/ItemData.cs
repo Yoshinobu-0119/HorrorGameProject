@@ -19,6 +19,8 @@ public class ItemData : ScriptableObject
     public Sprite icon;
     [Tooltip("アイテムの3Dモデル\n何も入れない場合はSpriteを使用する。\n型 : GameObject")]
     public GameObject itemModel;
+    [Tooltip("インベントリではアイコンを使用する\ntrueならスプライトを使用\n型 : bool")]
+    public bool useSpriteInInventory;
 
     [Tooltip("3Dモデル表示時の基準位置からのオフセット座標\n型 : Vector3")]
     public Vector3 offsetPos = Vector3.zero;

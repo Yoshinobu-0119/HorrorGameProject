@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: GemStone2
   m_EditorClassIdentifier: 
   id: 4
-  itemName: gemStone2
-  itemDescription: 
+  itemName: "\u30B5\u30D5\u30A1\u30A4\u30A2"
+  itemDescription: "\u9752\u304F\u8F1D\u304F\u5B9D\u77F3\u3002"
   icon: {fileID: 0}
   itemModel: {fileID: 2814328023115365684, guid: d103e843df754664c99d69ab34614343, type: 3}
   offsetPos: {x: 0, y: 0, z: 0}

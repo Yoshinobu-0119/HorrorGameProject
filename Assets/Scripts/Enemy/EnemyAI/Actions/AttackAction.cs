@@ -138,7 +138,6 @@ public class AttackAction : IEnemyAction
         phaseTimer = 0f;
         phase = AttackPhase.Idle;
         movement.Stop();
-        Debug.Log("UŒ‚s“®‚©‚ç—£’E");
     }
 
     //UŒ‚ŠJn

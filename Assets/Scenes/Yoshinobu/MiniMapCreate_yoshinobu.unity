@@ -955,7 +955,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemySettings:
   - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
-    spawnCount: 100
+    spawnCount: 10
   player: {fileID: 779674343}
   obstacleMask:
     serializedVersion: 2

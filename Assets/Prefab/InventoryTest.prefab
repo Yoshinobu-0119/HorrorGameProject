@@ -58,6 +58,12 @@ MonoBehaviour:
     amount: 50
   - item: {fileID: 11400000, guid: f8e8159012e033c43a7140487bdecebe, type: 2}
     amount: 50
+  - item: {fileID: 11400000, guid: 89e2ea7ce20d1c24ab4ecc051d046812, type: 2}
+    amount: 3
+  - item: {fileID: 11400000, guid: b213a6d9dc27f2148b5f6431dd62fdbb, type: 2}
+    amount: 50
+  - item: {fileID: 11400000, guid: b2496b6e5f6d15e4ea93e5e04d94d40d, type: 2}
+    amount: 50
 --- !u!114 &8812051871079103591
 MonoBehaviour:
   m_ObjectHideFlags: 0

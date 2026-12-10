@@ -13,6 +13,7 @@ public class ItemData : ScriptableObject
     [Tooltip("アイテム名\n型 : string")]
     public string itemName;
     [Tooltip("アイテムの説明\n型 : string")]
+    [TextArea(3, 100)]
     public string itemDescription;
     [Tooltip("アイテムのアイコン画像\n型 : Sprite")]
     public Sprite icon;

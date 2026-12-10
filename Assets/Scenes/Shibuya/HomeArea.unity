@@ -1624,6 +1624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8896ae02f82ad2419f68cfc25c4faf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  p_date: {fileID: 0}
 --- !u!114 &619652848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1657,6 +1658,18 @@ MonoBehaviour:
   onNotEnoughMoney:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 619652847}
+        m_TargetAssemblyTypeName: JudgeEyes, Assembly-CSharp
+        m_MethodName: MastarDeath
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: M_KilledScene
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 619652847}
         m_TargetAssemblyTypeName: JudgeEyes, Assembly-CSharp
         m_MethodName: SceneNext
@@ -1810,6 +1823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8896ae02f82ad2419f68cfc25c4faf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  p_date: {fileID: 0}
 --- !u!114 &663960587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2301,6 +2315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8896ae02f82ad2419f68cfc25c4faf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  p_date: {fileID: 0}
 --- !u!114 &774667605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2321,6 +2336,18 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 774667604}
         m_TargetAssemblyTypeName: JudgeEyes, Assembly-CSharp
+        m_MethodName: Clear
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: TitleScene
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 774667604}
+        m_TargetAssemblyTypeName: JudgeEyes, Assembly-CSharp
         m_MethodName: SceneNext
         m_Mode: 5
         m_Arguments:
@@ -2328,7 +2355,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: TitleScene
+          m_StringArgument: M_KilledScene
           m_BoolArgument: 0
         m_CallState: 2
   onNotEnoughMoney:

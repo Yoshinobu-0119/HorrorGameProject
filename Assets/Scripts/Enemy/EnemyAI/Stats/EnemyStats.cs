@@ -5,6 +5,7 @@ public class EnemyStats : MonoBehaviour
     [Header("基礎ステータスデータ")]
     [SerializeField] private EnemyStatsData baseStats;
 
+    public int AILevel { get; private set; }
 
     // 基本ステータス
     public float MaxHealth { get; private set; }
@@ -28,15 +29,8 @@ public class EnemyStats : MonoBehaviour
     // 初期化状態
     public bool IsInitialized { get; private set; }
 
-
-    private void Awake()
-    {
-        InitializeStats();
-    }
-
-
     // ステータスの初期化
-    public void InitializeStats()
+    public void InitializeStats(int aiLevel = 1)
     {
         // 二重初期化を防止
         if (IsInitialized)
@@ -52,34 +46,82 @@ public class EnemyStats : MonoBehaviour
             return;
         }
 
-        // 基本ステータス
-        MaxHealth = baseStats.maxHealth;
+        AILevel = Mathf.Max(1, aiLevel);
+        //１レベルから何レべ上昇したか
+        int levelOffset = AILevel - 1;
+
+        //基礎ステ計算
+        MaxHealth = CalculateStat(
+            baseStats.maxHealth,
+            baseStats.healthGrowthRate,
+            levelOffset
+            );
         CurrentHealth = MaxHealth;
 
-        AttackDamage = baseStats.attackDamage;
-        MoveSpeed = baseStats.moveSpeed;
+        AttackDamage = CalculateStat(
+            baseStats.attackDamage,
+            baseStats.attackGrowthRate,
+            levelOffset);
 
+        //移動速度の計算（上限あり）
+        MoveSpeed = CalculateStat(
+            baseStats.moveSpeed,
+            baseStats.speedGrowthRate,
+            levelOffset,
+            baseStats.maxSpeedMultiplier
+            );
 
-        // 索敵ステータス
-        DetectionRange = baseStats.detectionRange;
+        //索敵距離の計算（上限あり）
+        DetectionRange = CalculateStat(
+            baseStats.detectionRange,
+            baseStats.detectionGrowthRate,
+            levelOffset,
+            baseStats.maxDetectionMultiplier
+            );
+
+        //強化しないステータス
         DetectionAngle = baseStats.detectionAngle;
 
-
-        // 攻撃ステータス
         AttackRange = baseStats.attackRange;
         WindupTime = baseStats.windupTime;
         ActiveTime = baseStats.activeTime;
         RecoveryTime = baseStats.recoveryTime;
 
-
         IsInitialized = true;
-
         Debug.Log(
             $"{gameObject.name} ステータス初期化完了\n" +
+            $"AI Level: {AILevel}\n" +
             $"HP: {CurrentHealth}/{MaxHealth}\n" +
-            $"攻撃力: {AttackDamage}\n" +
-            $"移動速度: {MoveSpeed}",
+            $"攻撃力: {AttackDamage:F2}\n" +
+            $"移動速度: {MoveSpeed:F2}\n" +
+            $"索敵距離: {DetectionRange:F2}",
             this
-        );
+            );
+    }
+
+    //共通ステ計算
+    private float CalculateStat(
+        float baseValue,
+        float growthRate,
+        int levelOffset,
+        float maxMultiplier = float.MaxValue)
+    {
+
+        double multiplier =
+            1.0 + (double)growthRate * levelOffset;
+
+        multiplier = System.Math.Min(
+            multiplier,
+            maxMultiplier
+            );
+
+        double result = baseValue * multiplier;
+
+        //範囲越え防止
+        return (float)System.Math.Min(
+            result,
+            float.MaxValue
+            );
+
     }
 }

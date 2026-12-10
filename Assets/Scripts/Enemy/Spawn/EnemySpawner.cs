@@ -42,6 +42,17 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
+        if (EnemyDifficultyManager.Instance == null)
+        {
+            Debug.LogError(
+                "EnemyDifficultyManagerが存在しません"
+                );
+            return;
+        }
+        //今回の生成に使用するAIレベルを取得
+        int currentAILevel =
+            EnemyDifficultyManager.Instance.AILevel;
+
         // 敵の種類ごとに生成処理を行う
         foreach (EnemySpawnSetting setting in enemySettings)
         {
@@ -61,14 +72,18 @@ public class EnemySpawner : MonoBehaviour
             // 指定された数だけ敵を生成
             for (int i = 0; i < setting.spawnCount; i++)
             {
-                SpawnEnemy(setting.enemyPrefab, navMesh);
+                SpawnEnemy(
+                    setting.enemyPrefab,
+                    navMesh,
+                    currentAILevel);
             }
         }
     }
 
     private void SpawnEnemy(
         GameObject prefab,
-        NavMeshTriangulation navMesh)
+        NavMeshTriangulation navMesh,
+        int aiLevel)
     {
         CapsuleCollider capsule =
            prefab.GetComponent<CapsuleCollider>();
@@ -144,7 +159,7 @@ public class EnemySpawner : MonoBehaviour
             }
 
             // 敵AIの初期化
-            controller.Initialize(player);
+            controller.Initialize(player,aiLevel);
 
             if (!controller.IsInitialized)
             {

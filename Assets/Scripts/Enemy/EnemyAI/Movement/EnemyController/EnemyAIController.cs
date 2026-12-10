@@ -33,7 +33,9 @@ public class EnemyAIController : MonoBehaviour
         sensor.enabled = false;
     }
 
-    public void Initialize(Transform player)
+    public void Initialize(
+        Transform player,
+        int aiLevel = 1)
     {
         //二重初期化を停止
         if (IsInitialized) { return; }
@@ -53,7 +55,7 @@ public class EnemyAIController : MonoBehaviour
         }
 
         //ステータスの初期化
-        stats.InitializeStats();
+        stats.InitializeStats(aiLevel);
         if (!stats.IsInitialized) { return; }
         //ステータスを既存システムに反映
         ApplyStats();

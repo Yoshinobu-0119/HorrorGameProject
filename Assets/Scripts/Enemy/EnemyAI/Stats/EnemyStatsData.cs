@@ -34,4 +34,21 @@ public class EnemyStatsData : ScriptableObject
     public float activeTime = 0.2f;
     [Min(0f)]
     public float recoveryTime = 1f;
+
+
+    [Header("AIƒŒƒxƒ‹‚É‚æ‚é‹­‰»—¦")]
+    [Min(0f)]
+    public float healthGrowthRate = 0.2f;
+    [Min(0f)]
+    public float attackGrowthRate = 0.1f;
+    [Min(0f)]
+    public float speedGrowthRate = 0.03f;
+    [Min(0f)]
+    public float detectionGrowthRate = 0.02f;
+
+    [Header("‹­‰»”{—¦‚ÌãŒÀ")]
+    [Min(1f)]
+    public float maxSpeedMultiplier = 2f;
+    [Min(1f)]
+    public float maxDetectionMultiplier = 2f;
 }

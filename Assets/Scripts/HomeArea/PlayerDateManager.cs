@@ -1,4 +1,6 @@
+using Mono.Cecil.Cil;
 using UnityEngine;
+using UnityEngine.Rendering;
 using static Unity.VisualScripting.Dependencies.Sqlite.SQLite3;
 
 //[Header("各種支払いコスト設定")]
@@ -40,6 +42,21 @@ public class PlayerDateManager : MonoBehaviour
 
     [Header("ステージの探索回数（レベル）カウント")]
     [SerializeField] public int stagelvl = 1;
+
+    [Header("judgeEyesの関数を呼び出すためのスクリプト")]
+    [SerializeField] private JudgeEyes eyes;
+
+    //仮アップデート（敵との攻撃処理が出来た場合削除！！）////////////
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            HealthDamege(20); // 20ダメージ（お好みの数値に変更してください）
+        }
+    }
+    //---------------------------------------
+
+
     public int GetCost(CostType type)
     {
         switch (type)
@@ -83,6 +100,17 @@ public class PlayerDateManager : MonoBehaviour
     {
         currentHp = Mathf.Max(currentHp - damage, 0);
         Debug.Log($"ダメージを受けた: {damage} / 現在HP: {currentHp}");
+
+        //プレイヤーのHpが０になった時にリザルトdateにわたし、シーン移動
+        if(currentHp <= 0)
+        {
+            if (eyes == null)
+            {
+                eyes = FindFirstObjectByType<JudgeEyes>();
+            }
+
+            eyes.Hp0Over();
+        }
     }
 
 

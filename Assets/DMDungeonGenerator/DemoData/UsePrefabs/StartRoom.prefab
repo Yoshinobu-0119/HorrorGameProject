@@ -152,6 +152,7 @@ GameObject:
   - component: {fileID: 891151210946058406}
   - component: {fileID: 3712309015354849273}
   - component: {fileID: 4658545272480715066}
+  - component: {fileID: 3438300635487670049}
   m_Layer: 0
   m_Name: BackSafaAria
   m_TagString: Untagged
@@ -235,6 +236,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneName: HomeArea
+  eyes: {fileID: 3438300635487670049}
+--- !u!114 &3438300635487670049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4266259523914699363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8896ae02f82ad2419f68cfc25c4faf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  p_date: {fileID: 0}
 --- !u!1 &6494305075095760583
 GameObject:
   m_ObjectHideFlags: 0

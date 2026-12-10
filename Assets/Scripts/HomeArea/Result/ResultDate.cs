@@ -2,19 +2,19 @@ using UnityEngine;
 
 public enum ResultReason
 {
-    None,
-    HpZero,         // HPが0になってやられた
-    TimeUpOver,     // 時間切れ
-    MastarDeath,    // 特定の罠・イベントで失敗
-    magumaDeath,    // 通常のステージクリア
-    SecretClear     // 隠し条件でクリア
+    none,
+    hpZero,         // HPが0になってやられた
+    timeUpOver,     // 時間切れ
+    mastarDeath,    // 金額が足らなかった
+    magumaDeath,    // ギミックでやられた
+    clear     // 脱出したクリア
 }
 
-public class ResultDate : MonoBehaviour
+public static class ResultDate
 {
     public static int GoldScore = 0;
     public static int StageLvl = 1;
-    public static ResultReason Reason = ResultReason.None;
+    public static ResultReason Reason = ResultReason.none;
     public static string CustomMessage = ""; // 任意の専用セリフを入れたい場合
 
     // PlayerDateManagerからデータをまとめてコピーするメソッド
@@ -31,7 +31,7 @@ public class ResultDate : MonoBehaviour
     {
         GoldScore = 0;
         StageLvl = 1;
-        Reason = ResultReason.None;
+        Reason = ResultReason.none;
         CustomMessage = "";
     }
 }

@@ -35,6 +35,12 @@ public class JudgeEyes : MonoBehaviour
         ResultDate.SetResult(p_date, ResultReason.clear);
     }
 
+    public void Hp0Over()
+    {
+        ResultDate.SetResult(p_date, ResultReason.hpZero);
+        SceneNext("M_KilledScene");
+    }
+
     public void EndGAME()
     {
 #if UNITY_EDITOR

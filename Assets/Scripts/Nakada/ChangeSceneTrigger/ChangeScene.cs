@@ -1,9 +1,10 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class ChangeScene : MonoBehaviour
 {
     [SerializeField] private string sceneName = "HomeArea";
+
+    [SerializeField] private JudgeEyes eyes;
 
     void OnTriggerEnter(Collider other)
     {
@@ -15,6 +16,6 @@ public class ChangeScene : MonoBehaviour
 
     private void LoadScene()
     {
-        SceneManager.LoadScene(sceneName);
+        eyes.SceneNext(sceneName);
     }
 }

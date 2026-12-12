@@ -165,12 +165,14 @@ MonoBehaviour:
   enemySettings:
   - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
     spawnCount: 1
-  - enemyPrefab: {fileID: 0}
-    spawnCount: 0
+    unlockLevel: 1
+    levelsPerIncrease: 2
+    spawnIncreaseAmount: 1
+    maxSpawnCount: 10
   player: {fileID: 1525189530}
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 1600
+    m_Bits: 5696
   maxAttempts: 50
   sampleDistance: 0.5
   minPlayerDistance: 5
@@ -184,7 +186,7 @@ Transform:
   m_GameObject: {fileID: 64976526}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.163241, y: -0.7630641, z: -3.0759287}
+  m_LocalPosition: {x: -2.4, y: -0.7630641, z: -5.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1234,6 +1236,7 @@ GameObject:
   - component: {fileID: 916893666}
   - component: {fileID: 916893665}
   - component: {fileID: 916893664}
+  - component: {fileID: 916893667}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1315,6 +1318,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &916893667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916893663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
 --- !u!1 &1012292153
 GameObject:
   m_ObjectHideFlags: 0
@@ -1665,6 +1712,7 @@ GameObject:
   - component: {fileID: 1525189528}
   - component: {fileID: 1525189527}
   - component: {fileID: 1525189531}
+  - component: {fileID: 1525189532}
   m_Layer: 9
   m_Name: Player
   m_TagString: Untagged
@@ -1770,11 +1818,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 1525189526}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03b5a18efcf3834499c33995d4daa3d1, type: 3}
+  m_Script: {fileID: 11500000, guid: 9108f830def3b2642af5a9956ab9e278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hitCount: 0
+  playerDateManager: {fileID: 1525189532}
   totalDamage: 0
+--- !u!114 &1525189532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525189526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fd5fdfbc8f8d6746aceb9094d092594, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHp: 100
+  currentHp: 100
+  goldscore: 0
+  item1: 1000
+  item2: 2000
+  item3: 2500
+  healCost: 10000
+  check: 5000
+  upcheck: 2500
+  stagelvl: 1
+  eyes: {fileID: 0}
 --- !u!1 &1624533632
 GameObject:
   m_ObjectHideFlags: 0

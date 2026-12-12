@@ -35,28 +35,19 @@ public class EnemySpawnSetting
     //AIレベルに応じた生成数の計算
     public int CalculateSpawnCount(int aiLevel)
     {
-        //未開放なら生成しない
         if (!IsUnlocked(aiLevel)) { return 0; }
-
-        // Prefab未設定なら生成しない
-        if (enemyPrefab == null)
-            return 0;
-
-        // 基本生成数が0以下なら生成しない
-        if (spawnCount <= 0)
-            return 0;
+        if (enemyPrefab == null) { return 0; }
+        if (spawnCount <= 0) { return 0; }
 
         int safeUnlockLevel = Mathf.Max(1, unlockLevel);
         int interval = Mathf.Max(1, levelsPerIncrease);
 
         // 解放されてから上昇したレベル
         int levelOffset = aiLevel - safeUnlockLevel;
-
         // 生成数が増加した回数
         int increaseCount = levelOffset / interval;
 
         // 生成数を計算
-        // オーバーフロー防止のためlong型を使用
         long count =
             (long)spawnCount +
             (long)increaseCount *

@@ -17,21 +17,35 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float minPlayerDistance = 5f;
     [SerializeField] private float safetyMargin = 0.1f;
 
+    [Header("生成数制限")]
+    [SerializeField, Min(1)]
+    private int maxTotalSpawnCount = 12;
+
     //外部から敵の生産を開始する     
     public void SpawnEnemies()
     {
-        // プレイヤー参照の確認
         if (player == null)
         {
+            Debug.LogWarning("Playerが設定されていません");
             return;
         }
-
-        // 敵の生成設定を確認
         if (enemySettings == null ||
             enemySettings.Count == 0)
         {
             return;
         }
+        if (EnemyDifficultyManager.Instance == null)
+        {
+            Debug.LogError(
+                "EnemyDifficultyManagerが存在しません"
+            );
+
+            return;
+        }
+
+        // 今回の生成に使用するAIレベル
+        int currentAILevel =
+            EnemyDifficultyManager.Instance.AILevel;
 
         // NavMeshの情報を取得
         NavMeshTriangulation navMesh =
@@ -42,42 +56,77 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        if (EnemyDifficultyManager.Instance == null)
-        {
-            Debug.LogError(
-                "EnemyDifficultyManagerが存在しません"
-                );
-            return;
-        }
-        //今回の生成に使用するAIレベルを取得
-        int currentAILevel =
-            EnemyDifficultyManager.Instance.AILevel;
+        // 敵の種類ごとの生成予定数を保存
+        int[] remainingCounts =
+            new int[enemySettings.Count];
 
-        // 敵の種類ごとに生成処理を行う
-        foreach (EnemySpawnSetting setting in enemySettings)
+        // 生成数を事前に計算
+        for (int i = 0; i < enemySettings.Count; i++)
         {
+            EnemySpawnSetting setting = enemySettings[i];
+
             if (setting == null)
                 continue;
 
-            // 生成数が0以下ならスキップ
-            if (setting.spawnCount <= 0)
-                continue;
+            remainingCounts[i] =
+                setting.CalculateSpawnCount(currentAILevel);
 
-            // Prefabが設定されていなければスキップ
-            if (setting.enemyPrefab == null)
+            if (remainingCounts[i] > 0)
             {
-                continue;
+                Debug.Log(
+                    $"AI Lv.{currentAILevel} : " +
+                    $"{setting.enemyPrefab.name} " +
+                    $"生成予定数 {remainingCounts[i]}"
+                );
             }
+        }
 
-            // 指定された数だけ敵を生成
-            for (int i = 0; i < setting.spawnCount; i++)
+
+        // 現在までの生成要求数
+        int requestedCount = 0;
+
+        int spawnLimit = Mathf.Max(1, maxTotalSpawnCount);
+
+        // 生成数の上限まで繰り返す
+        while (requestedCount < spawnLimit)
+        {
+            bool hasRemaining = false;
+
+            // 各種類を順番に1体ずつ生成
+            for (int i = 0; i < enemySettings.Count; i++)
             {
+                // 全体の上限に到達
+                if (requestedCount >= spawnLimit)
+                    break;
+
+                // この種類の生成が終了している
+                if (remainingCounts[i] <= 0)
+                    continue;
+
+                EnemySpawnSetting setting = enemySettings[i];
+
+                // 生成を要求
                 SpawnEnemy(
                     setting.enemyPrefab,
                     navMesh,
-                    currentAILevel);
+                    currentAILevel
+                );
+
+                remainingCounts[i]--;
+                requestedCount++;
+
+                hasRemaining = true;
             }
+
+            // 全種類の生成要求が終了
+            if (!hasRemaining)
+                break;
         }
+
+        Debug.Log(
+            $"AI Lv.{currentAILevel} " +
+            $"敵の生成要求数：{requestedCount}"
+        );
     }
 
     private void SpawnEnemy(

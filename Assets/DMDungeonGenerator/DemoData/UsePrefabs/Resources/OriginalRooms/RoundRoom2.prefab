@@ -3986,10 +3986,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2062119481507071200}
     m_Modifications:
-    - target: {fileID: 8759816687900988987, guid: 3977d50134ccc554baa6ad091f088beb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.177
-      objectReference: {fileID: 0}
     - target: {fileID: 3475067709526984928, guid: d593c49b24688ee4e87efe482e83e860, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4037,6 +4033,10 @@ PrefabInstance:
     - target: {fileID: 7053169041966075728, guid: d593c49b24688ee4e87efe482e83e860, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8759816687900988987, guid: 3977d50134ccc554baa6ad091f088beb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.177
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -4791,6 +4791,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2062119481507071200}
     m_Modifications:
+    - target: {fileID: 3475067709526984928, guid: d593c49b24688ee4e87efe482e83e860, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5077626078218844693, guid: d593c49b24688ee4e87efe482e83e860, type: 3}
       propertyPath: m_Name
       value: Ceiling (13)

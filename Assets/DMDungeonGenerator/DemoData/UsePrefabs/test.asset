@@ -34,7 +34,6 @@ MonoBehaviour:
   - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
   possibleLoopRooms: []
   deadendRooms:
-  - {fileID: 32611840709996495, guid: 86769fc1a24ba044383f900d749e8790, type: 3}
   - {fileID: 32611840709996495, guid: 1766d23118cc6c24e95a41ab9c227c8c, type: 3}
   deadendDoors:
   - {fileID: 32611840709996495, guid: 1766d23118cc6c24e95a41ab9c227c8c, type: 3}

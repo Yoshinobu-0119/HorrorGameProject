@@ -153,8 +153,8 @@ MonoBehaviour:
     refab: {fileID: 1192433909840469458, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
     count: 20
   - treasureType: 1
-    refab: {fileID: 7580058996279488549, guid: 68ce4363099538746be23cf2c98eeb4d, type: 3}
-    count: 0
+    refab: {fileID: 2202175549509177255, guid: 33b4b2a199f09fc438d138e810b72137, type: 3}
+    count: 10
 --- !u!4 &4023331
 Transform:
   m_ObjectHideFlags: 0
@@ -1413,11 +1413,11 @@ Transform:
   m_GameObject: {fileID: 1196809781}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 160, y: 30, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1278343957}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1278343956
 GameObject:
@@ -1452,7 +1452,6 @@ Transform:
   - {fileID: 4023331}
   - {fileID: 1509997485}
   - {fileID: 693933245}
-  - {fileID: 1196809783}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1342530516
@@ -2022,6 +2021,7 @@ SceneRoots:
   - {fileID: 317935233}
   - {fileID: 779674337}
   - {fileID: 1278343957}
+  - {fileID: 1196809783}
   - {fileID: 588975525}
   - {fileID: 1531929503}
   - {fileID: 1420551304}

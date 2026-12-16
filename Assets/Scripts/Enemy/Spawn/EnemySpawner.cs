@@ -21,19 +21,31 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField, Min(1)]
     private int maxTotalSpawnCount = 12;
 
+    private readonly List<EnemyAIController> spawnedEnemies
+        = new List<EnemyAIController>();
+
+    //現在の数を取得
+    public int GetEnemyCount()
+    {
+        RemoveDestroyedEnemies();
+        return spawnedEnemies.Count;
+    }
+
     //外部から敵の生産を開始する     
     public void SpawnEnemies()
     {
         if (player == null)
         {
-            Debug.LogWarning("Playerが設定されていません");
+            Debug.LogWarning("Playerが未設定です");
             return;
         }
+
         if (enemySettings == null ||
             enemySettings.Count == 0)
         {
             return;
         }
+
         if (EnemyDifficultyManager.Instance == null)
         {
             Debug.LogError(
@@ -43,24 +55,35 @@ public class EnemySpawner : MonoBehaviour
             return;
         }
 
-        // 今回の生成に使用するAIレベル
+        // 現在追加できる敵の数
+        int spawnLimit = GetAvailableSpawnCount();
+
+        if (spawnLimit <= 0)
+        {
+            Debug.LogWarning("敵の同時存在数が上限に達しています");
+            return;
+        }
+
+        // 今回使用するAIレベル
         int currentAILevel =
             EnemyDifficultyManager.Instance.AILevel;
 
-        // NavMeshの情報を取得
+        // NavMesh情報を取得
         NavMeshTriangulation navMesh =
             NavMesh.CalculateTriangulation();
 
         if (navMesh.indices.Length < 3)
         {
+            Debug.LogWarning("NavMeshが存在しません");
             return;
         }
 
-        // 敵の種類ごとの生成予定数を保存
+        Physics.SyncTransforms();
+
+        // 種類ごとの生成予定数
         int[] remainingCounts =
             new int[enemySettings.Count];
 
-        // 生成数を事前に計算
         for (int i = 0; i < enemySettings.Count; i++)
         {
             EnemySpawnSetting setting = enemySettings[i];
@@ -70,24 +93,13 @@ public class EnemySpawner : MonoBehaviour
 
             remainingCounts[i] =
                 setting.CalculateSpawnCount(currentAILevel);
-
-            if (remainingCounts[i] > 0)
-            {
-                Debug.Log(
-                    $"AI Lv.{currentAILevel} : " +
-                    $"{setting.enemyPrefab.name} " +
-                    $"生成予定数 {remainingCounts[i]}"
-                );
-            }
         }
 
-
-        // 現在までの生成要求数
+        // 生成要求数と実際の成功数
         int requestedCount = 0;
+        int successCount = 0;
 
-        int spawnLimit = Mathf.Max(1, maxTotalSpawnCount);
-
-        // 生成数の上限まで繰り返す
+        // 全体の上限まで生成
         while (requestedCount < spawnLimit)
         {
             bool hasRemaining = false;
@@ -95,22 +107,26 @@ public class EnemySpawner : MonoBehaviour
             // 各種類を順番に1体ずつ生成
             for (int i = 0; i < enemySettings.Count; i++)
             {
-                // 全体の上限に到達
                 if (requestedCount >= spawnLimit)
                     break;
 
-                // この種類の生成が終了している
                 if (remainingCounts[i] <= 0)
                     continue;
 
-                EnemySpawnSetting setting = enemySettings[i];
+                EnemySpawnSetting setting =
+                    enemySettings[i];
 
-                // 生成を要求
-                SpawnEnemy(
+                // 生成結果を取得
+                bool success = SpawnEnemy(
                     setting.enemyPrefab,
                     navMesh,
                     currentAILevel
                 );
+
+                if (success)
+                {
+                    successCount++;
+                }
 
                 remainingCounts[i]--;
                 requestedCount++;
@@ -118,38 +134,85 @@ public class EnemySpawner : MonoBehaviour
                 hasRemaining = true;
             }
 
-            // 全種類の生成要求が終了
             if (!hasRemaining)
                 break;
         }
 
+        // 生成結果を表示
         Debug.Log(
-            $"AI Lv.{currentAILevel} " +
-            $"敵の生成要求数：{requestedCount}"
+            $"AI Lv.{currentAILevel}\n" +
+            $"生成要求数：{requestedCount}体\n" +
+            $"生成成功数：{successCount}体\n" +
+            $"生成失敗数：{requestedCount - successCount}体\n" +
+            $"現在の敵数：{GetEnemyCount()}体"
         );
     }
 
-    private void SpawnEnemy(
+    public void StartAllEnemies()
+    {
+        RemoveDestroyedEnemies();
+        foreach(EnemyAIController enemy in spawnedEnemies)
+        {
+            if (!enemy.isActiveAndEnabled) { continue; }
+            enemy.StartAI();
+        }
+    }
+
+    public int GetAvailableSpawnCount()
+    {
+        int currentCount = GetEnemyCount();
+
+        return Mathf.Max(
+            0,
+            maxTotalSpawnCount - currentCount
+        );
+    }
+
+    public void ClearEnemies()
+    {
+        RemoveDestroyedEnemies();
+        int removedCount = spawnedEnemies.Count;
+        foreach(EnemyAIController enemy in spawnedEnemies)
+        {
+            enemy.StartAI();
+            enemy.gameObject.SetActive(false);
+            Destroy(enemy.gameObject);
+        }
+    }
+
+    public void StopAllEnemies()
+    {
+        RemoveDestroyedEnemies();
+        foreach(EnemyAIController enemy in spawnedEnemies)
+        {
+            enemy.StopAI();
+        }
+    }
+
+    private bool SpawnEnemy(
         GameObject prefab,
         NavMeshTriangulation navMesh,
         int aiLevel)
     {
         CapsuleCollider capsule =
-           prefab.GetComponent<CapsuleCollider>();
+        prefab.GetComponent<CapsuleCollider>();
 
         NavMeshAgent prefabAgent =
             prefab.GetComponent<NavMeshAgent>();
 
-        if (capsule == null || prefabAgent == null ||
+        // Prefabの構成確認
+        if (capsule == null ||
+            prefabAgent == null ||
             prefab.GetComponent<EnemyAIController>() == null)
         {
-            return;
+            Debug.LogWarning("敵Prefabの構成が不正です");
+            return false;
         }
 
-        // 今回はY軸方向のカプセルを使用
         if (capsule.direction != 1)
         {
-            return;
+            Debug.LogWarning("CapsuleColliderの方向が不正です");
+            return false;
         }
 
         NavMeshQueryFilter filter = new NavMeshQueryFilter
@@ -162,7 +225,8 @@ public class EnemySpawner : MonoBehaviour
         {
             Vector3 candidate =
                 GetRandomNavMeshPoint(navMesh);
-            // 敵が利用可能なNavMesh上か確認
+
+            // NavMesh上の位置を確認
             if (!NavMesh.SamplePosition(
                 candidate,
                 out NavMeshHit hit,
@@ -174,7 +238,7 @@ public class EnemySpawner : MonoBehaviour
 
             Vector3 spawnPosition = hit.position;
 
-            // プレイヤーとの距離を確認
+            // プレイヤーとの距離確認
             if (Vector3.Distance(
                 spawnPosition,
                 player.position) < minPlayerDistance)
@@ -182,13 +246,16 @@ public class EnemySpawner : MonoBehaviour
                 continue;
             }
 
-            // 壁や障害物との重なりを確認
-            if (!IsSafePosition(spawnPosition, capsule, prefabAgent))
+            // 壁や障害物との重なり確認
+            if (!IsSafePosition(
+                spawnPosition,
+                capsule,
+                prefabAgent))
             {
                 continue;
             }
 
-            // 安全な位置に敵を生成
+            // 敵を生成
             GameObject enemy = Instantiate(
                 prefab,
                 spawnPosition,
@@ -196,33 +263,59 @@ public class EnemySpawner : MonoBehaviour
             );
 
             EnemyAIController controller =
-               enemy.GetComponent<EnemyAIController>();
+                enemy.GetComponent<EnemyAIController>();
             NavMeshAgent agent =
                 enemy.GetComponent<NavMeshAgent>();
 
-            // 生成後もNavMesh上にいるか確認
-            if (!agent.isOnNavMesh)
+            // NavMesh上に配置されているか確認
+            if (!agent.isActiveAndEnabled ||
+                !agent.isOnNavMesh)
             {
+                enemy.SetActive(false);
                 Destroy(enemy);
                 continue;
             }
-
-            // 敵AIの初期化
-            controller.Initialize(player,aiLevel);
+            //初期化
+            controller.Initialize(player, aiLevel);
 
             if (!controller.IsInitialized)
             {
+                enemy.SetActive(false);
                 Destroy(enemy);
-                return;
+                return false;
+            }
+            controller.StartAI();
+            EnemyBrain brain =
+                enemy.GetComponent<EnemyBrain>();
+
+            if (brain == null || !brain.IsRunning)
+            {
+                controller.StopAI();
+
+                enemy.SetActive(false);
+                Destroy(enemy);
+
+                Debug.LogWarning("敵AIの起動に失敗しました");
+
+                return false;
             }
 
-            // 敵AIの起動
-            controller.StartAI();
-
-            // 次の敵の生成時に衝突判定へ反映
+            // 生成に成功した敵をリストに登録
+            spawnedEnemies.Add(controller);
             Physics.SyncTransforms();
-            return;
+
+            Debug.Log(
+                $"{enemy.name} 生成成功 : AI Lv.{aiLevel}"
+            );
+
+            return true;
         }
+
+        Debug.LogWarning(
+            "安全なスポーン位置が見つかりませんでした"
+        );
+
+        return false;
     }
 
     private Vector3 GetRandomNavMeshPoint(
@@ -291,5 +384,9 @@ public class EnemySpawner : MonoBehaviour
         );
 
         return !blocked;
+    }
+    private void RemoveDestroyedEnemies()
+    {
+        spawnedEnemies.RemoveAll(enemy => enemy == null);
     }
 }

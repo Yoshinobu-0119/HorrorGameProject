@@ -148,8 +148,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3c7e833fe065e94ab92e2041bc8a92d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  treasurePrefab: {fileID: 8270544962816471617, guid: 5b09cc8fcaed85e4881bb7ad66979c8c, type: 3}
-  treasureCount: 100
+  treasureDataList:
+  - treasureType: 0
+    refab: {fileID: 1192433909840469458, guid: fa41db60f76709946b2fdec7e5366e87, type: 3}
+    count: 20
+  - treasureType: 1
+    refab: {fileID: 7580058996279488549, guid: 68ce4363099538746be23cf2c98eeb4d, type: 3}
+    count: 0
 --- !u!4 &4023331
 Transform:
   m_ObjectHideFlags: 0
@@ -956,6 +961,10 @@ MonoBehaviour:
   enemySettings:
   - enemyPrefab: {fileID: 4568677476374615201, guid: 9781ceb50934cf543bb39b5eddfb99f8, type: 3}
     spawnCount: 100
+    unlockLevel: 1
+    levelsPerIncrease: 2
+    spawnIncreaseAmount: 1
+    maxSpawnCount: 10
   player: {fileID: 779674343}
   obstacleMask:
     serializedVersion: 2
@@ -964,6 +973,7 @@ MonoBehaviour:
   sampleDistance: 0.5
   minPlayerDistance: 5
   safetyMargin: 0.1
+  maxTotalSpawnCount: 12
 --- !u!4 &693933245
 Transform:
   m_ObjectHideFlags: 0
@@ -1152,7 +1162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6572590574276001684, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 2039
+      value: 4087
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

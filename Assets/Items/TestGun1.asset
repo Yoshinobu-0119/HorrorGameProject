@@ -34,6 +34,5 @@ MonoBehaviour:
     - rid: 1877855982213660754
       type: {class: RangedAttackAction, ns: , asm: Assembly-CSharp}
       data:
-        damage: 20
-        range: 50
-        bulletPrefab: {fileID: 881579084586576338, guid: 34f621d2e319f5f4fb82665b180e3a29, type: 3}
+        bulletPrefab: {fileID: 8638597249782368481, guid: dbef72771deaec945a812a9592da31cf, type: 3}
+        bulletSpeed: 10

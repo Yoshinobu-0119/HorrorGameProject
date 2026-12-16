@@ -185,6 +185,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7053169041966075728, guid: d593c49b24688ee4e87efe482e83e860, type: 3}
   m_PrefabInstance: {fileID: 4123042226454109940}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5158207688294079297
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6291682219362055878}
+    m_Modifications:
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.28571427
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.07142857
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.14285713
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.019317694
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.377
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.003
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8270544962816471617, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+      propertyPath: m_Name
+      value: WeaponMarker
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+--- !u!4 &6941297484273968027 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2864803767549917402, guid: 1ba6998a83a55f441b1e4f70559de6c5, type: 3}
+  m_PrefabInstance: {fileID: 5158207688294079297}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5488725359741080450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -323,6 +397,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1980269947929814340, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4646973052681743324}
+    - targetCorrespondingSourceObject: {fileID: 1980269947929814340, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6941297484273968027}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: aa97d9e988777b24ab8399f1eedefa23, type: 3}
 --- !u!4 &6291682219362055878 stripped

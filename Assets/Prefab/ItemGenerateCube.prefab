@@ -129,6 +129,18 @@ MonoBehaviour:
     spawnRate: 20
     minAmount: 1
     maxAmount: 1
+  - item: {fileID: 11400000, guid: 89e2ea7ce20d1c24ab4ecc051d046812, type: 2}
+    spawnRate: 20
+    minAmount: 1
+    maxAmount: 1
+  - item: {fileID: 11400000, guid: b213a6d9dc27f2148b5f6431dd62fdbb, type: 2}
+    spawnRate: 20
+    minAmount: 1
+    maxAmount: 1
+  - item: {fileID: 11400000, guid: b2496b6e5f6d15e4ea93e5e04d94d40d, type: 2}
+    spawnRate: 20
+    minAmount: 1
+    maxAmount: 1
   minItemAmount: 1
   maxItemAmount: 10
   spawnInterval: 0.1

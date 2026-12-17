@@ -9514,8 +9514,8 @@ MonoBehaviour:
   item2: 2000
   item3: 2500
   healCost: 10000
-  check: 5000
-  upcheck: 2500
+  check: 1000
+  upcheck: 100
   stagelvl: 1
   eyes: {fileID: 0}
 --- !u!114 &468480890315469936

@@ -18,7 +18,7 @@ MonoBehaviour:
   minRooms: 70
   useDeadendRooms: 1
   spawnRooms:
-  - {fileID: 2129472290466346285, guid: a45f4eb900c3b964bbad2a1f118cd44f, type: 3}
+  - {fileID: 5289254555244821984, guid: 8e64d72deb2585242a1ff16870c541ad, type: 3}
   possibleRooms:
   - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
   - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}

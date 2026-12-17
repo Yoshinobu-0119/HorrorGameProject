@@ -17,7 +17,7 @@ public class Grenade : MonoBehaviour,IBullet
         Debug.Log($"[ArcBullet] èoåªÇµÇ‹ÇµÇΩ (à íu: {transform.position})");
     }
 
-    public void Launch(Vector3 direction, float speed)
+    public void Launch(Vector3 direction, float speed, float damage)
     {
         Rigidbody rb = GetComponent<Rigidbody>();
         Vector3 arcDir = (direction.normalized + Vector3.up * upwardBias).normalized;

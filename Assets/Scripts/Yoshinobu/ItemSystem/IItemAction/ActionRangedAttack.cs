@@ -4,7 +4,7 @@ using UnityEngine;
 public class RangedAttackAction : IItemAction
 {
     public string ActionName => "射撃";
-    //public int damage = 20;
+    public int damage = 20;
     //public float range = 50f;
     public GameObject bulletPrefab;
     [SerializeField] private float bulletSpeed = 20f; // 弾速をアイテム側で管理する場合
@@ -38,7 +38,7 @@ public class RangedAttackAction : IItemAction
         // 3. 弾に「飛び方」の初期値を渡す（共通インターフェース経由）
         if (bulletObj.TryGetComponent<IBullet>(out var bullet))
         {
-            bullet.Launch(origin.forward, bulletSpeed);
+            bullet.Launch(origin.forward, bulletSpeed, damage);
         }
 
         return true;

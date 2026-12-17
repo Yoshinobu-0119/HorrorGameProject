@@ -89,3 +89,9 @@ ZIP 原本と旧 `323c427` に Git の `<<<<<<< Updated upstream` / `=======` / 
 - 各部屋、とくに `Hallway 1`、`HallwayStairs`、`RoundRoom`、`ThroneRoom` と `Wall2` / `Wall2_Set` の階層・座標・PrefabInstance・材質・NavMeshModifier を確認。`Floor` / `Wall` / `Stairs` / `RoundWall` が `_BackupImport` の原本相当を指すことを確認。
 - `UsePrefabs/Parts/Doorway` と `Rooms/Parts/Doorway` の使い分け、`UsePrefabs/StartRoom`、既存 `TestDungeonSet*.asset` の階段参照、天井テクスチャと色を確認。
 - LFS 実体を取得できる環境で FBX を再インポートし、Console の Missing Mesh / Missing Material / Missing Script を確認。
+
+## 追記（2026-12-17 20:1x、Muse の検証で判明・修正）
+- 初版の移植では UsePrefabs/Parts/Doorway.prefab の中身を ZIP 版に置き換えたため、main 側の利用者21ファイル（MediumRoom、SmallRoom、Stairs、DeadendDoor、NULLDoor 等）が main 版 Doorway の fileID を参照して壊れた（Unity 上で "Placeholder for referenced" 等として現れる）。
+- 修正：UsePrefabs/Parts/Doorway.prefab は main の内容に復元した。ZIP の UsePrefabs 版 Doorway デザインは Doorway_ShiraishiDesign.prefab（新規 GUID）として別ファイルで保全した（どこからも参照されない、保全専用）。
+- 設計側の部屋が参照する Doorway は Rooms/Parts/Doorway（GUID 4c678e87…）側で解決しており、この復元による設計側への影響はない。
+- 既存の問題として残るもの：Door.prefab / Nakada/DeadendWall.prefab（と _BackupImport 内の複製）には、ZIP 版 Doorway の内部階層（fileID 6465344310535492571、4706469125419568703、8656542275597217397）を指す PrefabInstance 上書きがある。これらは main 時点でも解決できていなかった（PR #88 由来の既存破損）ため、今回の復旧範囲では扱っていない。必要なら階層ごとの統合を別途検討する。

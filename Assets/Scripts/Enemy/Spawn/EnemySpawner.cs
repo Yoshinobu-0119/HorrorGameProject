@@ -180,10 +180,11 @@ public class EnemySpawner : MonoBehaviour
         int removedCount = spawnedEnemies.Count;
         foreach(EnemyAIController enemy in spawnedEnemies)
         {
-            enemy.StartAI();
+            enemy.StopAI();
             enemy.gameObject.SetActive(false);
             Destroy(enemy.gameObject);
         }
+        spawnedEnemies.Clear();
     }
 
     public void StopAllEnemies()

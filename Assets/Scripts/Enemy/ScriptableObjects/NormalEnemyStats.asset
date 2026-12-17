@@ -16,7 +16,7 @@ MonoBehaviour:
   attackDamage: 10
   moveSpeed: 10
   detectionRange: 10
-  detectionAngle: 80
+  detectionAngle: 90
   attackRange: 2
   windupTime: 0.5
   activeTime: 0.2

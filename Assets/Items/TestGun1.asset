@@ -36,4 +36,4 @@ MonoBehaviour:
       data:
         damage: 20
         bulletPrefab: {fileID: 4718448200775560018, guid: f25f82b234cb0f64d9122ade9c350a43, type: 3}
-        bulletSpeed: 10
+        bulletSpeed: 20

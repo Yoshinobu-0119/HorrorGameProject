@@ -1947,7 +1947,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b01be30841d2f8949a458ac73751f790, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bbdf8292c0bb2a44296165796d902233, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -9395,7 +9395,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2953632662037243272, guid: 32651b55829717b44b9551b3ade00c9a, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 2007
+      value: 4055
       objectReference: {fileID: 0}
     - target: {fileID: 4773945347242480194, guid: 32651b55829717b44b9551b3ade00c9a, type: 3}
       propertyPath: m_Name
@@ -9510,12 +9510,12 @@ MonoBehaviour:
   maxHp: 100
   currentHp: 100
   goldscore: 0
-  item1: 1000
-  item2: 2000
-  item3: 2500
-  healCost: 10000
-  check: 5000
-  upcheck: 2500
+  item1: 200
+  item2: 300
+  item3: 500
+  healCost: 2500
+  check: 1000
+  upcheck: 100
   stagelvl: 1
   eyes: {fileID: 0}
 --- !u!114 &468480890315469936

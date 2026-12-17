@@ -17,10 +17,11 @@ MonoBehaviour:
   itemDescription: "\u30E2\u30C7\u30EB\u3092\u4F7F\u7528\u3057\u305F\u30A2\u30A4\u30C6\u30E0\u306E\u30C6\u30B9\u30C8\u3002\n\u9283\u3068\u3057\u3066\u4F7F\u3048\u308B\u3002\n\u5F3E\u306F\u30A2\u30A4\u30C6\u30E0\u500B\u6570"
   icon: {fileID: 21300000, guid: 993f2cfc2d155124ea5daab7a1217a9c, type: 3}
   itemModel: {fileID: 4186898071265656926, guid: cfb314df5092ae4409bfacb86d830aa2, type: 3}
+  useSpriteInInventory: 0
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 1, y: 1, z: 1}
   offsetRotation: {x: 0, y: 0, z: 0}
-  baseSellValue: 400
+  baseSellValue: 5
   maxStackSize: 999
   useSound: {fileID: 8300000, guid: 584203490776619449882d67b04b7b11, type: 3}
   executeDuration: 0.5
@@ -34,5 +35,5 @@ MonoBehaviour:
       type: {class: RangedAttackAction, ns: , asm: Assembly-CSharp}
       data:
         damage: 20
-        range: 50
-        bulletPrefab: {fileID: 881579084586576338, guid: 34f621d2e319f5f4fb82665b180e3a29, type: 3}
+        bulletPrefab: {fileID: 4718448200775560018, guid: f25f82b234cb0f64d9122ade9c350a43, type: 3}
+        bulletSpeed: 10

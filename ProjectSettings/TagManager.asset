@@ -16,7 +16,7 @@ TagManager:
   - DropItem
   - testLPlayer
   - testLEnemy
-  - 
+  - PlayerBullet
   - Minimap
   - 
   - 

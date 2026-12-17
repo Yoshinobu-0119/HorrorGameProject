@@ -223,10 +223,6 @@ MonoBehaviour:
   - position: {x: 2, y: 0, z: -1}
   - position: {x: 2, y: 0, z: 0}
   Doors:
-  - position: {x: 0, y: 0, z: 0}
-    direction: {x: -1, y: 0, z: 0}
-    parent: {fileID: 6833518894130756605}
-    spawnedDoor: {fileID: 0}
   - position: {x: 2, y: 0, z: 0}
     direction: {x: 1, y: 0, z: 0}
     parent: {fileID: 6833518894130756605}

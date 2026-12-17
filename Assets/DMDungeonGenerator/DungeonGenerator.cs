@@ -111,6 +111,8 @@ namespace DMDungeonGenerator
             //通常の部屋を一括取得する
             generatorSettings.possibleRooms =
                 Resources.LoadAll<GameObject>("OriginalRooms").ToList();
+            generatorSettings.deadendRooms=
+                Resources.LoadAll<GameObject>("DeadendRooms").ToList();
         }
 
         public void Start()
@@ -1099,9 +1101,9 @@ namespace DMDungeonGenerator
             if (b)
             {
                 //ループ部屋を黒く塗る
-#if UNITY_EDITOR
-                roomObj.GetComponent<GameplayRoom>().ColorRoom(Color.black);
-#endif
+//#if UNITY_EDITOR
+//                roomObj.GetComponent<GameplayRoom>().ColorRoom(Color.black);
+//#endif
             }
             return data;
         }

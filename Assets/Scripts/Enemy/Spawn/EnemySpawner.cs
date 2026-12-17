@@ -31,6 +31,12 @@ public class EnemySpawner : MonoBehaviour
         return spawnedEnemies.Count;
     }
 
+    // 外部からプレイヤー参照を設定する
+    public void SetPlayer(Transform target)
+    {
+        player = target;
+    }
+
     //外部から敵の生産を開始する     
     public void SpawnEnemies()
     {

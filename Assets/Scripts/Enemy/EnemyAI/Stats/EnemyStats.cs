@@ -1,9 +1,13 @@
 using UnityEngine;
 
-public class EnemyStats : MonoBehaviour
+public class EnemyStats : MonoBehaviour,IDamageable
 {
     [Header("基礎ステータスデータ")]
     [SerializeField] private EnemyStatsData baseStats;
+
+    // HPが0になっている
+    public bool IsDead =>
+        IsInitialized && CurrentHealth <= 0f;
 
     public int AILevel { get; private set; }
 
@@ -99,6 +103,41 @@ public class EnemyStats : MonoBehaviour
             );
     }
 
+    // ダメージを受け取る処理
+    public void TakeDamage(float damage)
+    {
+        // 初期化前、または死亡済みなら処理しない
+        if (!IsInitialized || IsDead)
+            return;
+
+        // 不正なダメージ値を除外
+        if (damage <= 0f ||
+            float.IsNaN(damage) ||
+            float.IsInfinity(damage))
+        {
+            return;
+        }
+
+        // HPを減少させる（最低値は0）
+        CurrentHealth = Mathf.Max(
+            0f,
+            CurrentHealth - damage
+        );
+
+        Debug.Log(
+            $"[{gameObject.name}] " +
+            $"{damage}ダメージを受けました\n" +
+            $"現在HP：{CurrentHealth}/{MaxHealth}"
+        );
+
+        // HPが0になった場合
+        if (IsDead)
+        {
+            Die();
+        }
+    }
+
+
     //共通ステ計算
     private float CalculateStat(
         float baseValue,
@@ -123,5 +162,27 @@ public class EnemyStats : MonoBehaviour
             float.MaxValue
             );
 
+    }
+
+    // 敵の死亡処理
+    private void Die()
+    {
+        Debug.Log($"{gameObject.name} が死亡しました");
+
+        // AI管理クラスを取得
+        EnemyAIController controller =
+            GetComponent<EnemyAIController>();
+
+        // AI・移動・攻撃を停止
+        if (controller != null)
+        {
+            controller.StopAI();
+        }
+
+        // 敵を即座に無効化
+        gameObject.SetActive(false);
+
+        // 敵オブジェクトを削除
+        Destroy(gameObject);
     }
 }

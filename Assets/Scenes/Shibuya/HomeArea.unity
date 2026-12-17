@@ -1817,6 +1817,10 @@ PrefabInstance:
       propertyPath: addItemData.Array.size
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2847251209304460643, guid: 06de43deffb7b6c48a8ee8f52407c891, type: 3}
+      propertyPath: addItemDataKey.Array.data[0].amount
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8812051871079103591, guid: 06de43deffb7b6c48a8ee8f52407c891, type: 3}
       propertyPath: player
       value: 

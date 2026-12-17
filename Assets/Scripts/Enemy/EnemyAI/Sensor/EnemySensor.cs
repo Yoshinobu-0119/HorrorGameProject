@@ -14,6 +14,8 @@ public class EnemySensor : MonoBehaviour
     [Header("遮蔽物")]
     [SerializeField] private LayerMask obstacleMask;
 
+    // 遮蔽物判定を無視するか
+    private bool ignoreObstacles;
 
     //プレイヤーを視認しているか
     public bool CanSeePlayer { get; private set; }
@@ -43,6 +45,9 @@ public class EnemySensor : MonoBehaviour
 
         viewDistance = stats.DetectionRange;
         viewAngle = stats.DetectionAngle;
+
+        // 特殊属性の反映
+        ignoreObstacles = stats.IgnoreObstacles;
     }
     private void Update()
     {
@@ -75,6 +80,8 @@ public class EnemySensor : MonoBehaviour
         //視野角判定
         float angle = Vector3.Angle(transform.forward, Direction);
         if (angle > viewAngle / 2f) { return false; }
+        // 遮蔽物を無視する敵の場合
+        if (ignoreObstacles){ return true; }
         //遮蔽物判定
         if (Physics.Raycast(eyePosition, Direction.normalized,
             Direction.magnitude, obstacleMask))

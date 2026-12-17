@@ -11,7 +11,7 @@ public class EnemyExpeditionTester : MonoBehaviour
     private void Update()
     {
         EnemyDifficultyManager difficulty =
-            EnemyDifficultyManager.Instance;
+          EnemyDifficultyManager.Instance;
 
         if (difficulty == null || expedition == null)
             return;

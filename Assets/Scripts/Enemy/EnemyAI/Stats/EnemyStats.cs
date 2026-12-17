@@ -33,6 +33,12 @@ public class EnemyStats : MonoBehaviour,IDamageable
     // 初期化状態
     public bool IsInitialized { get; private set; }
 
+    //無敵かどうか
+    public bool IsInvincible { get; private set; }
+
+    // 遮蔽物を無視して感知するか
+    public bool IgnoreObstacles { get; private set; }
+
     // ステータスの初期化
     public void InitializeStats(int aiLevel = 1)
     {
@@ -83,6 +89,11 @@ public class EnemyStats : MonoBehaviour,IDamageable
             baseStats.maxDetectionMultiplier
             );
 
+        // 特殊属性の反映
+        IsInvincible = baseStats.isInvincible;
+        IsInvincible = baseStats.isInvincible;
+        IgnoreObstacles = baseStats.ignoreObstacles;
+
         //強化しないステータス
         DetectionAngle = baseStats.detectionAngle;
 
@@ -107,8 +118,7 @@ public class EnemyStats : MonoBehaviour,IDamageable
     public void TakeDamage(float damage)
     {
         // 初期化前、または死亡済みなら処理しない
-        if (!IsInitialized || IsDead)
-            return;
+        if (!IsInitialized || IsDead || IsInvincible) { return; }
 
         // 不正なダメージ値を除外
         if (damage <= 0f ||

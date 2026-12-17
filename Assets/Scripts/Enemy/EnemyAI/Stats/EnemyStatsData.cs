@@ -51,4 +51,8 @@ public class EnemyStatsData : ScriptableObject
     public float maxSpeedMultiplier = 2f;
     [Min(1f)]
     public float maxDetectionMultiplier = 2f;
+
+    [Header("“Áê‘®«")]
+    public bool isInvincible = false;
+    public bool ignoreObstacles = false;
 }

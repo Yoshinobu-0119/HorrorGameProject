@@ -13,7 +13,10 @@
 注記：MapCreate.unity の参照で main にも本パッケージにも無い GUID が 4 件ある。
 白石の手元にしか無いアセットを指している可能性があり、開くと Missing になる箇所が出るかもしれない。
 
-## 02_updated/ — main に同物があるが、白石側が新しい（14件）
+## 02_updated/ — main に同物があるが、白石側が新しい（12件）
+
+**【運用ルール】一括コピーは禁止。必要なものだけを選んで抜き出すこと。**
+Player（PlayerBase.prefab）と EnemyBrain.cs は、Yoshinobu／Leon の作業の古いコピーが混ざっていただけなので、巻き戻し防止のためパッケージから除外した（2026-12-17）。
 main 側の置き場所（パス）に合わせて配置してあるので、そのまま上書きすると main 側が白石版になる。
 .meta は main 側のものをそのまま使う前提で、同梱していない（GUID は同一）。
 | 白石側の場所 | main 側の場所（＝このパッケージの配置） |
@@ -30,8 +33,6 @@ main 側の置き場所（パス）に合わせて配置してあるので、そ
 | Assets/DMDungeonGenerator/DemoData/Rooms/Parts/RoundWall.prefab | Assets/DMDungeonGenerator/DemoData/UsePrefabs/Parts/RoundWall.prefab |
 | Assets/DMDungeonGenerator/DemoData/Rooms/Parts/Stairs.prefab | Assets/DMDungeonGenerator/DemoData/UsePrefabs/Parts/Stairs.prefab |
 | Assets/DMDungeonGenerator/DemoData/Rooms/Parts/Wall.prefab | Assets/DMDungeonGenerator/DemoData/UsePrefabs/Parts/Wall.prefab |
-| Assets/Prefab/Player.prefab | Assets/Prefab/PlayerBase.prefab |
-| Assets/Scripts/Enemy/EnemyAI/EnemyBrain.cs | Assets/Scripts/Enemy/EnemyAI/Core/EnemyBrain.cs |
 
 ## 参考：照合したが「同一」だったもの（64件）
 竹・植物まわりのテクスチャ／プレハブ、マテリアル等は、PR #88 で main のバックアップ場所

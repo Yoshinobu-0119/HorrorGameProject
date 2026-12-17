@@ -95,3 +95,10 @@ ZIP 原本と旧 `323c427` に Git の `<<<<<<< Updated upstream` / `=======` / 
 - 修正：UsePrefabs/Parts/Doorway.prefab は main の内容に復元した。ZIP の UsePrefabs 版 Doorway デザインは Doorway_ShiraishiDesign.prefab（新規 GUID）として別ファイルで保全した（どこからも参照されない、保全専用）。
 - 設計側の部屋が参照する Doorway は Rooms/Parts/Doorway（GUID 4c678e87…）側で解決しており、この復元による設計側への影響はない。
 - 既存の問題として残るもの：Door.prefab / Nakada/DeadendWall.prefab（と _BackupImport 内の複製）には、ZIP 版 Doorway の内部階層（fileID 6465344310535492571、4706469125419568703、8656542275597217397）を指す PrefabInstance 上書きがある。これらは main 時点でも解決できていなかった（PR #88 由来の既存破損）ため、今回の復旧範囲では扱っていない。必要なら階層ごとの統合を別途検討する。
+
+## 追記2（2026-12-17 20:2x、MapCreate 側の破損の原因と修正）
+- 症状：復旧ブランチで BigRoom MapCreate を開くと天井しか表示されず "Placeholder for referenced" が出る（main では正常）。
+- 原因：移植した設計側の部屋が、部品（Floor / Wall / Doorway / Stairs / RoundWall / Floor2）を設計側コピー（Rooms/Parts 側）の GUID で参照していた。MapCreate 側の PrefabInstance 上書きは main 側部品（UsePrefabs/Parts）の GUID 経由で部屋内部のオブジェクトを辿るため、参照チェーンが切れて壁・床が解決できなくなっていた。fileID 自体は両版で共通だったため、fileID のみの照合では検出できなかった。
+- 修正：移植ファイル29件について、部品参照 GUID を設計側→main 側へ付け替えた（Floor 88ba0b81→b1bfe8b4、Wall 5aaec589→0f700cdf、Doorway 4c678e87→6f4acab1、Stairs 1eed53db→4cb9e57a、RoundWall 77f422e6→235e996f、Floor2 a45b8513→e9f36424）。対応付けは CorrespondingSourceObject の fileID 一致から機械的に導出し、競合なし。
+- 検証：BigRoom の m_SourcePrefab / CorrespondingSourceObject の GUID 構成が main と一致（Floor のインスタンス数が 15→16 なのは設計差分）。全ファイル再走査で GUID 重複 0、main 比の新規破損参照 0。
+- 設計側の部品ファイル（Rooms/Parts の Doorway 等）自体は保全として残してあるが、部屋からは参照されなくなった。

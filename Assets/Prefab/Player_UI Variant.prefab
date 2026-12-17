@@ -9510,10 +9510,10 @@ MonoBehaviour:
   maxHp: 100
   currentHp: 100
   goldscore: 0
-  item1: 1000
-  item2: 2000
-  item3: 2500
-  healCost: 10000
+  item1: 200
+  item2: 300
+  item3: 500
+  healCost: 2500
   check: 1000
   upcheck: 100
   stagelvl: 1

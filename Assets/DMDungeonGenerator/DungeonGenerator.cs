@@ -103,6 +103,12 @@ namespace DMDungeonGenerator
 
         private NavMeshSurface navMeshSurface;
         [SerializeField] private EnemySpawner enemySpawner;
+        [SerializeField]
+        private EnemyExpeditionController expeditionController;
+        [SerializeField]
+        private Transform player;
+        EnemyDifficultyManager difficulty;
+
         [SerializeField] private TreasureCreateManager treasureCreateManager;
 
 
@@ -118,6 +124,9 @@ namespace DMDungeonGenerator
         public void Start()
         {
             navMeshSurface = GetComponent<NavMeshSurface>();
+
+            difficulty = EnemyDifficultyManager.Instance;
+            difficulty.BeginExpedition();
 
             generationComplete = true; //we set this to true by default so that StartGenerator knows nothing is running already, and sets it to false when it starts.  
             if (randomSeedOnStart) randomSeed = UnityEngine.Random.Range(0, 9999);
@@ -1030,8 +1039,8 @@ namespace DMDungeonGenerator
         {
             Debug.Log("Dungeon Generator:: Post Generation Starting. ");
 
-            navMeshSurface.BuildNavMesh();
-            enemySpawner.SpawnEnemies();
+            navMeshSurface.BuildNavMesh(); 
+            expeditionController.OnMapReady(player);
 
             treasureCreateManager.ResetTreasures();
             treasureCreateManager.TreasureCreate();

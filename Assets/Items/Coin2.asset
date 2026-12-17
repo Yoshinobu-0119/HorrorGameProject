@@ -17,10 +17,11 @@ MonoBehaviour:
   itemDescription: "\u91D1\u306E\u30B3\u30A4\u30F3\u3002\u96C6\u3081\u3066\u58F2\u308D\u3046"
   icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
   itemModel: {fileID: 7242137530764571383, guid: 2e7faf7ec220a1c498a7b67abbe576e0, type: 3}
+  useSpriteInInventory: 0
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 50, y: 50, z: 50}
   offsetRotation: {x: 0, y: 0, z: 90}
-  baseSellValue: 5
+  baseSellValue: 10
   maxStackSize: 64
   useSound: {fileID: 0}
   executeDuration: 0

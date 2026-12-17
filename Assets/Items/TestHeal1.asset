@@ -21,7 +21,7 @@ MonoBehaviour:
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 0.6, y: 0.6, z: 0.6}
   offsetRotation: {x: -90, y: 0, z: 0}
-  baseSellValue: 400
+  baseSellValue: 5
   maxStackSize: 32
   useSound: {fileID: 0}
   executeDuration: 0

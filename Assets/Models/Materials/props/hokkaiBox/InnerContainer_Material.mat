@@ -31,11 +31,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 3ba89b4a1e9cc434996922fdc8f539fa, type: 3}
+        m_Texture: {fileID: 2800000, guid: eaac3ba7bab3f814d9f433ef5a7ba471, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: f8d78aaf068ae95498491d224f97e4ff, type: 3}
+        m_Texture: {fileID: 2800000, guid: 70101a0fb2876bc4c82cffaa1591eaa2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -51,23 +51,23 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: e911a264297bb1545addb5ab3f2a99ca, type: 3}
+        m_Texture: {fileID: 2800000, guid: abadadbc015bcd347959788cf8d11521, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 3ba89b4a1e9cc434996922fdc8f539fa, type: 3}
+        m_Texture: {fileID: 2800000, guid: eaac3ba7bab3f814d9f433ef5a7ba471, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: a7c78064be8936340bc6b970bfa6c51e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3ffd96dfd0e563144a7be009ad49912c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: 4039d2f135f88af40b2b32a6ff538eeb, type: 3}
+        m_Texture: {fileID: 2800000, guid: d718460bc1990884fb7931272132e737, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 2800000, guid: 73eb7142cc7bdf4469fd0f8bbac16d03, type: 3}
+        m_Texture: {fileID: 2800000, guid: 18e7eb90388654144b902c109fe1777a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -122,7 +122,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColor: {r: 0.23773581, g: 0.23773581, b: 0.23773581, a: 1}
+    - _EmissionColor: {r: 1, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   itemName: TestHeal
-  itemDescription: "\u5927\u304D\u30443D\u30E2\u30C7\u30EB\u3092\u4F7F\u7528\u3057\u305F\u30A2\u30A4\u30C6\u30E0\u30C6\u30B9\u30C8\u3002\n\u56DE\u5FA9\u52B9\u679C\u304C\u3042\u308B"
+  itemDescription: "\u5927\u304D\u30443D\u30E2\u30C7\u30EB\u3092\u4F7F\u7528\u3057\u305F\u30A2\u30A4\u30C6\u30E0\u30C6\u30B9\u30C8\u3002\n\u56DE\u5FA9\u52B9\u679C\u304C\u3042\u308B\u3002\n\u546A\u3044\u3092\u6D44\u5316\u3055\u305B\u308B\u52B9\u679C\u3082\u3042\u308B\u3089\u3057\u3044\u3002"
   icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
   itemModel: {fileID: 919132149155446097, guid: 35018db7c1f6a864b80d6e868cc471a6, type: 3}
   useSpriteInInventory: 1

@@ -5,6 +5,16 @@ using System;
 using DMUtils;
 using Unity.AI.Navigation;
 
+[System.Serializable]
+public class OriginalDungeonSet
+{
+    public string name;
+
+    public List<GameObject> possibleRooms = new List<GameObject>();
+    public int TargetRooms;
+    public int minRooms;
+}
+
 namespace DMDungeonGenerator
 {
     public class DungeonGenerator : MonoBehaviour
@@ -101,23 +111,35 @@ namespace DMDungeonGenerator
 
         public List<GraphNode> DungeonGraph = new List<GraphNode>();
 
-        private NavMeshSurface navMeshSurface;
+        [Header("敵系の参照")]
         [SerializeField] private EnemySpawner enemySpawner;
+        [SerializeField]
+        private EnemyExpeditionController expeditionController;
+        private NavMeshSurface navMeshSurface;
+        EnemyDifficultyManager difficulty;
+        [SerializeField]
+        private Transform player;
+        [Header("宝箱生成系の参照")]
         [SerializeField] private TreasureCreateManager treasureCreateManager;
 
-
-        private void Awake()
-        {
-            //通常の部屋を一括取得する
-            generatorSettings.possibleRooms =
-                Resources.LoadAll<GameObject>("OriginalRooms").ToList();
-            generatorSettings.deadendRooms=
-                Resources.LoadAll<GameObject>("DeadendRooms").ToList();
-        }
+        [Header("レベルに応じた設定")]
+        [SerializeField] private PlayerDateManager playerDateManager;
+        [SerializeField] private List<OriginalDungeonSet> oGeneratorSettings;
 
         public void Start()
         {
             navMeshSurface = GetComponent<NavMeshSurface>();
+
+            difficulty = EnemyDifficultyManager.Instance;
+            difficulty.BeginExpedition();
+
+            //プレイヤーのステージレベルに応じて、生成する部屋の種類を変更する
+            //1で始めてるからずらす
+            int level = Mathf.Clamp(playerDateManager.stagelvl, 1, 10) - 1;
+
+            generatorSettings.possibleRooms = oGeneratorSettings[level].possibleRooms;
+            generatorSettings.TargetRooms = oGeneratorSettings[level].TargetRooms;
+            generatorSettings.minRooms = oGeneratorSettings[level].minRooms; ;
 
             generationComplete = true; //we set this to true by default so that StartGenerator knows nothing is running already, and sets it to false when it starts.  
             if (randomSeedOnStart) randomSeed = UnityEngine.Random.Range(0, 9999);
@@ -1030,8 +1052,8 @@ namespace DMDungeonGenerator
         {
             Debug.Log("Dungeon Generator:: Post Generation Starting. ");
 
-            navMeshSurface.BuildNavMesh();
-            enemySpawner.SpawnEnemies();
+            navMeshSurface.BuildNavMesh(); 
+            expeditionController.OnMapReady(player);
 
             treasureCreateManager.ResetTreasures();
             treasureCreateManager.TreasureCreate();
@@ -1467,6 +1489,18 @@ namespace DMDungeonGenerator
 
                     }
                 }
+            }
+        }
+
+
+
+        //追加
+        //インスペクター上で、レベルを表示する
+        private void OnValidate()
+        {
+            for (int i = 0; i < oGeneratorSettings.Count; i++)
+            {
+                oGeneratorSettings[i].name = $"レベル {i + 1}";
             }
         }
     }

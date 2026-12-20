@@ -241,7 +241,7 @@ Light:
   m_Color: {r: 0.735849, g: 0.6095052, b: 0.6095052, a: 1}
   m_Intensity: 230
   m_Range: 200
-  m_SpotAngle: 70
+  m_SpotAngle: 100
   m_InnerSpotAngle: 35
   m_CookieSize: 10
   m_Shadows:
@@ -620,6 +620,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 414125165}
   m_CullTransparentMesh: 1
+--- !u!1 &494715890
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 494715891}
+  - component: {fileID: 494715892}
+  m_Layer: 0
+  m_Name: EnemyExpeditionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &494715891
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494715890}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1495.8655, y: 488.18726, z: -34.136105}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1278343957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &494715892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 494715890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df9cafa49b40ba4383ff4b0d75df073, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawner: {fileID: 693933244}
 --- !u!1 &503979815
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +746,168 @@ MonoBehaviour:
   drawKeyLocksLabels: 0
   DungeonGraph: []
   enemySpawner: {fileID: 693933244}
+  expeditionController: {fileID: 494715892}
+  player: {fileID: 779674343}
   treasureCreateManager: {fileID: 4023330}
+  playerDateManager: {fileID: 2128875960}
+  oGeneratorSettings:
+  - name: "\u30EC\u30D9\u30EB 1"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    TargetRooms: 30
+    minRooms: 20
+  - name: "\u30EC\u30D9\u30EB 2"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    TargetRooms: 40
+    minRooms: 30
+  - name: "\u30EC\u30D9\u30EB 3"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    TargetRooms: 50
+    minRooms: 30
+  - name: "\u30EC\u30D9\u30EB 4"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 70
+    minRooms: 50
+  - name: "\u30EC\u30D9\u30EB 5"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 80
+    minRooms: 60
+  - name: "\u30EC\u30D9\u30EB 6"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 100
+    minRooms: 70
+  - name: "\u30EC\u30D9\u30EB 7"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 110
+    minRooms: 75
+  - name: "\u30EC\u30D9\u30EB 8"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 130
+    minRooms: 80
+  - name: "\u30EC\u30D9\u30EB 9"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 140
+    minRooms: 100
+  - name: "\u30EC\u30D9\u30EB 10"
+    possibleRooms:
+    - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
+    - {fileID: 4512970898654893659, guid: 5b02a80ee3904acbbca4687e1c7d0a57, type: 3}
+    - {fileID: 4512970898654893659, guid: 35d684ff50684836a6b6ca50403e5b14, type: 3}
+    - {fileID: 4512970898654893659, guid: 8b16ad75cf294a9ba601b33561a7eb10, type: 3}
+    - {fileID: 32611840709996495, guid: 8b5d8ffabc194b399656a474c8e64c25, type: 3}
+    - {fileID: 5289254555244821984, guid: 150a6387d15c5ce469c6db0f6c3bc42a, type: 3}
+    - {fileID: 5289254555244821984, guid: 2614b81ae767a2b4ba3d8790c0536723, type: 3}
+    - {fileID: 4671341197351391010, guid: 1f69df5e3b56199459c0a2c0c3e9c97e, type: 3}
+    - {fileID: 4671341197351391010, guid: 6fda1f75f458a594ebfd544b60ef692c, type: 3}
+    - {fileID: 5289254555244821984, guid: 29f0566480c1e48448193137ee84b06a, type: 3}
+    - {fileID: 5289254555244821984, guid: e0e0fcf04eeb0ef4f9de30605cf8ef0c, type: 3}
+    - {fileID: 715781163541446826, guid: 6eecbcdcb17da274787cc69e88fec94c, type: 3}
+    TargetRooms: 150
+    minRooms: 100
 --- !u!4 &503979817
 Transform:
   m_ObjectHideFlags: 0
@@ -1122,15 +1328,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4399310634315358041, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4399310634315358041, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 4399310634315358041, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -7
       objectReference: {fileID: 0}
     - target: {fileID: 4399310634315358041, guid: ff97215806e709846ad052e55a8d374a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1452,6 +1658,7 @@ Transform:
   - {fileID: 4023331}
   - {fileID: 1509997485}
   - {fileID: 693933245}
+  - {fileID: 494715891}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1342530516
@@ -2013,6 +2220,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1662387253}
   m_CullTransparentMesh: 1
+--- !u!114 &2128875960 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 325664673826798667, guid: ff97215806e709846ad052e55a8d374a, type: 3}
+  m_PrefabInstance: {fileID: 779674337}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fd5fdfbc8f8d6746aceb9094d092594, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

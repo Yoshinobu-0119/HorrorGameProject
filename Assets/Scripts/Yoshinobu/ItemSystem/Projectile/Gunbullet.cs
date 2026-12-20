@@ -5,7 +5,7 @@ public class Gunbullet : MonoBehaviour,IBullet
     [SerializeField] private float lifeTime = 3f;
     private Vector3 direction;
     private float speed;
-    [SerializeField] private float damage;
+    private float damage;
 
     private void Start()
     {

@@ -24,6 +24,7 @@ public static class ResultDate
         StageLvl = p_date.stagelvl;
         Reason = reason;
         CustomMessage = customMessage;
+        p_date.DataReset();
     }
 
     // タイトルに戻る・リトライする時に初期化するメソッド

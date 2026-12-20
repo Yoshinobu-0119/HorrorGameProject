@@ -153,3 +153,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   upwardBias: 0.25
   lifeTime: 4
+  explosionRadius: 5
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  explosionEffectPrefab: {fileID: 0}

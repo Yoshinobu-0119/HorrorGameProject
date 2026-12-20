@@ -124,4 +124,12 @@ public class PlayerDateManager : MonoBehaviour
         check += upcheck;
         Debug.Log($"レベルアップ！ 現在のレベル: {stagelvl}");
     }
+
+    public void DataReset()
+    {
+        stagelvl = 1;
+        check = 1000;
+        currentHp = 100;
+        goldscore = 0;
+    }
 }

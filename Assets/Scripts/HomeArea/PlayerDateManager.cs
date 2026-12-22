@@ -1,7 +1,5 @@
-using Mono.Cecil.Cil;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static Unity.VisualScripting.Dependencies.Sqlite.SQLite3;
 
 //[Header("各種支払いコスト設定")]
 public enum CostType
@@ -26,6 +24,8 @@ public class PlayerDateManager : MonoBehaviour
     [Header("ステータス")]
     [SerializeField] public float maxHp = 100f;
     [SerializeField] public float currentHp = 100f;
+    [SerializeField] public float maxStamina = 100f;
+    [SerializeField] public float currentStamina = 100f;
 
     [Header("スコア")]
     [SerializeField] public int goldscore = 0;
@@ -82,10 +82,11 @@ public class PlayerDateManager : MonoBehaviour
     }
 
     //HP加減処理
-    public void HealthHeal(float heal)
+    public void HealthHeal(float healHP, float healStamina)
     {
-        currentHp = Mathf.Min(currentHp + heal, maxHp);
-        Debug.Log($"HP回復: {heal} / 現在HP: {currentHp}");
+        currentHp = Mathf.Min(currentHp + healHP, maxHp);
+        currentStamina = Mathf.Min(currentStamina + healStamina, maxStamina);
+        Debug.Log($"HP回復: {healHP} / 現在HP: {currentHp} & スタミナ回復: {healStamina} / 現在スタミナ: {currentStamina}");
     }
     public void HealthDamege(float damage)
     {
@@ -104,6 +105,24 @@ public class PlayerDateManager : MonoBehaviour
         }
     }
 
+    public void AddMaxStatus(float amountHP,float amountStamina)
+    {
+        maxHp += amountHP;
+        currentHp += amountHP;
+        maxStamina += amountStamina;
+        currentStamina += amountStamina;
+    }
+
+    // スタミナ加減処理
+    public void StaminaRecover(float recover)
+    {
+        currentStamina = Mathf.Min(currentStamina + recover, maxStamina);
+    }
+
+    public void StaminaConsume(float consume)
+    {
+        currentStamina = Mathf.Max(currentStamina - consume, 0f);
+    }
 
     //スコア加減処理
     public void UpGoldScore(int score)
@@ -130,6 +149,7 @@ public class PlayerDateManager : MonoBehaviour
         stagelvl = 1;
         check = 1000;
         currentHp = 100;
+        currentStamina = 100;
         goldscore = 0;
     }
 }

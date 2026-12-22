@@ -23,6 +23,10 @@ public class Player : MonoBehaviour
     [SerializeField] private float dropThrowForce = 4.0f; // 前方に軽く放り投げる力
     [SerializeField] private float holdDurationToDropAll = 0.5f; // 全ドロップになる長押し時間（秒）
 
+    [Header("スタミナ関連のパラメーター")]
+    public float CurrentStamina => p_date != null ? p_date.currentStamina : 0f;
+    public float MaxStamina => p_date != null ? p_date.maxStamina : 0f;
+
     private readonly Dictionary<ItemData, float> _nextUseTimeMap = new();
 
     private bool _isHoldingDrop;
@@ -219,14 +223,41 @@ public class Player : MonoBehaviour
     }
 
     // 各アクションから呼び出される具体的な受け皿ロジック
-    public void Heal(float amount)
+    //HP回復用
+    public void HealHP(float heal)
     {
-        p_date.HealthHeal(amount);
+        p_date.HealthHeal(heal,0);
+    }
+
+    public void Heal(float amountHP,float amountStamina)
+    {
+        p_date.HealthHeal(amountHP,amountStamina);
     }
 
     public void Damage(float amount)
     {
         p_date.HealthDamege(amount);
+    }
+
+    public void RecoverStamina(float amount)
+    {
+        if (p_date != null)
+        {
+            p_date.StaminaRecover(amount);
+        }
+    }
+
+    public bool ConsumeStamina(float amount)
+    {
+        if (p_date == null || p_date.currentStamina <= 0f) return false;
+
+        p_date.StaminaConsume(amount);
+        return true;
+    }
+
+    public void AddMaxStatus(float amountHP,float amountStamina)
+    {
+        p_date.AddMaxStatus(amountHP, amountStamina);
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)
@@ -271,7 +302,13 @@ public class Player : MonoBehaviour
         if (GameSessionData.Instance == null) return;
 
         ItemInstance[] currentSlots = inventory != null ? inventory.Slots : null;
-        GameSessionData.Instance.SaveSession(p_date.maxHp, p_date.currentHp, p_date.goldscore,p_date.check,p_date.stagelvl, currentSlots);
+        GameSessionData.Instance.SaveSession(p_date.maxHp, p_date.currentHp, 
+                                             p_date.maxStamina, p_date.currentStamina,
+                                             p_date.goldscore,
+                                             p_date.check,
+                                             p_date.stagelvl, 
+                                             currentSlots
+                                             );
     }
 
     /// <summary>
@@ -283,6 +320,8 @@ public class Player : MonoBehaviour
 
         p_date.maxHp = GameSessionData.Instance.MaxHp;
         p_date.currentHp = GameSessionData.Instance.CurrentHp;
+        p_date.maxStamina = GameSessionData.Instance.MaxStamina;
+        p_date.currentStamina = GameSessionData.Instance.CurrentStamina;
         p_date.goldscore = GameSessionData.Instance.GoldScore;
         p_date.check = GameSessionData.Instance.CheckScore;
         p_date.stagelvl = GameSessionData.Instance.LevelStage;

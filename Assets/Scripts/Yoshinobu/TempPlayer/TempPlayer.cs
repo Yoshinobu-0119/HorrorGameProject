@@ -24,6 +24,15 @@ public class PlayerController : MonoBehaviour
     private float verticalVelocity;
     private bool isJumping;
 
+    [Header("スタミナ設定")]
+    public float staminaDrainRate = 20f;      // ダッシュ中の1秒あたりの消費量
+    public float staminaRecoverRate = 15f;    // 通常時の1秒あたりの回復量
+    public float staminaRecoverDelay = 1.0f;  // 消費が終わってから回復し始めるまでの待機時間（秒）
+    public float minStaminaToSprint = 10f;    // スタミナ切れ後、再びダッシュできる最低値
+
+    private float staminaRecoverTimer;
+    private bool isExhausted; // スタミナが0になって息切れ状態かどうか
+
     [Header("カメラ")]
     public Vector2 camDirection;
     public float mouseSensitivity = 0.15f;     // マウス用感度（Time.deltaTimeなし基準。現状の25に近い値に調整してください）
@@ -81,10 +90,48 @@ public class PlayerController : MonoBehaviour
         forward.y = 0f; right.y = 0f;
         forward.Normalize(); right.Normalize();
 
-        bool isSprintPressed = sprint.IsPressed();
-        curSpeed = isSprintPressed ? maxRunSpeed : maxWalkSpeed;
         Vector3 inputDir = (forward * inputL.y + right * inputL.x).normalized;
-        float targetSpeed = inputL.magnitude > 0.1f ? curSpeed : 0f;
+        bool isMoving = inputL.magnitude > 0.1f;
+        bool isSprintPressed = sprint.IsPressed();
+
+        // ダッシュ可能か判定（インベントリが開いておらず、移動入力があり、息切れしていない）
+        bool canSprint = player != null && !isInventoryOpen && isMoving && !isExhausted && player.CurrentStamina > 0f;
+        bool isSprinting = isSprintPressed && canSprint;
+
+        if (isSprinting)
+        {
+            // スタミナを消費
+            player.ConsumeStamina(staminaDrainRate * Time.deltaTime);
+            staminaRecoverTimer = staminaRecoverDelay;
+
+            // 0になったら息切れ状態にする（少し回復するまで再ダッシュ不可）
+            if (player.CurrentStamina <= 0f)
+            {
+                isExhausted = true;
+                isSprinting = false;
+            }
+        }
+        else
+        {
+            // ダッシュしていない間は遅延タイマーを減らし、0になったら回復
+            if (staminaRecoverTimer > 0f)
+            {
+                staminaRecoverTimer -= Time.deltaTime;
+            }
+            else if (player != null)
+            {
+                player.RecoverStamina(staminaRecoverRate * Time.deltaTime);
+
+                // 最低値まで回復したら息切れ解除
+                if (isExhausted && player.CurrentStamina >= minStaminaToSprint)
+                {
+                    isExhausted = false;
+                }
+            }
+        }
+
+        curSpeed = isSprinting ? maxRunSpeed : maxWalkSpeed;
+        float targetSpeed = isMoving ? curSpeed : 0f;
 
         Vector3 targetVelocity = inputDir * targetSpeed;
         float rate = (inputDir != Vector3.zero) ? acceleration : deceleration;

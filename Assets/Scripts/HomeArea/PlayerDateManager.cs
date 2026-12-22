@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -151,5 +152,10 @@ public class PlayerDateManager : MonoBehaviour
         currentHp = 100;
         currentStamina = 100;
         goldscore = 0;
+    }
+
+    public void MaxHeal()
+    {
+        currentHp = maxHp;
     }
 }

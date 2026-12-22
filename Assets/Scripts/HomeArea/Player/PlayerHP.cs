@@ -7,8 +7,9 @@ public class PlayerHP : MonoBehaviour
     [Header("参照するステータススクリプト")]
     [SerializeField] public PlayerDateManager p_date;
 
-    [Header("HPバーUI設定")]
+    [Header("バーUI設定")]
     public Image imgHP;
+    public Image imgStamina;
 
     [Header("スコアUI設定")]
     public TextMeshProUGUI scoreText;
@@ -42,6 +43,10 @@ public class PlayerHP : MonoBehaviour
         {
             // ゲージの長さ（0.0 ～ 1.0）を反映
             imgHP.fillAmount = p_date.currentHp / p_date.maxHp;
+        }
+        if (imgStamina != null && p_date.maxStamina > 0f)
+        {
+            imgStamina.fillAmount = p_date.currentStamina / p_date.maxStamina;
         }
 
 

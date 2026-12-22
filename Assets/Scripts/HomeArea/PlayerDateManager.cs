@@ -82,10 +82,11 @@ public class PlayerDateManager : MonoBehaviour
     }
 
     //HP加減処理
-    public void HealthHeal(float heal)
+    public void HealthHeal(float healHP, float healStamina)
     {
-        currentHp = Mathf.Min(currentHp + heal, maxHp);
-        Debug.Log($"HP回復: {heal} / 現在HP: {currentHp}");
+        currentHp = Mathf.Min(currentHp + healHP, maxHp);
+        currentStamina = Mathf.Min(currentStamina + healStamina, maxStamina);
+        Debug.Log($"HP回復: {healHP} / 現在HP: {currentHp} & スタミナ回復: {healStamina} / 現在スタミナ: {currentStamina}");
     }
     public void HealthDamege(float damage)
     {
@@ -102,6 +103,14 @@ public class PlayerDateManager : MonoBehaviour
 
             eyes.Hp0Over();
         }
+    }
+
+    public void AddMaxStatus(float amountHP,float amountStamina)
+    {
+        maxHp += amountHP;
+        currentHp += amountHP;
+        maxStamina += amountStamina;
+        currentStamina += amountStamina;
     }
 
     // スタミナ加減処理

@@ -223,9 +223,15 @@ public class Player : MonoBehaviour
     }
 
     // 各アクションから呼び出される具体的な受け皿ロジック
-    public void Heal(float amount)
+    //HP回復用
+    public void HealHP(float heal)
     {
-        p_date.HealthHeal(amount);
+        p_date.HealthHeal(heal,0);
+    }
+
+    public void Heal(float amountHP,float amountStamina)
+    {
+        p_date.HealthHeal(amountHP,amountStamina);
     }
 
     public void Damage(float amount)
@@ -247,6 +253,11 @@ public class Player : MonoBehaviour
 
         p_date.StaminaConsume(amount);
         return true;
+    }
+
+    public void AddMaxStatus(float amountHP,float amountStamina)
+    {
+        p_date.AddMaxStatus(amountHP, amountStamina);
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)

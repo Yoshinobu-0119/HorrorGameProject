@@ -4,11 +4,12 @@ using UnityEngine;
 public class HealAction : IItemAction
 {
     public string ActionName => "‰ñ•œ";
-    public float amount = 20f;
+    public float amountHP = 20f;
+    public float amountStamina = 20f;
 
     public bool Execute(Player user, ItemInstance item)
     {
-        user.Heal(amount);
+        user.Heal(amountHP,amountStamina);
         return true;
     }
 }

@@ -23,6 +23,10 @@ public class Player : MonoBehaviour
     [SerializeField] private float dropThrowForce = 4.0f; // 前方に軽く放り投げる力
     [SerializeField] private float holdDurationToDropAll = 0.5f; // 全ドロップになる長押し時間（秒）
 
+    [Header("スタミナ関連のパラメーター")]
+    public float CurrentStamina => p_date != null ? p_date.currentStamina : 0f;
+    public float MaxStamina => p_date != null ? p_date.maxStamina : 0f;
+
     private readonly Dictionary<ItemData, float> _nextUseTimeMap = new();
 
     private bool _isHoldingDrop;
@@ -227,6 +231,22 @@ public class Player : MonoBehaviour
     public void Damage(float amount)
     {
         p_date.HealthDamege(amount);
+    }
+
+    public void RecoverStamina(float amount)
+    {
+        if (p_date != null)
+        {
+            p_date.StaminaRecover(amount);
+        }
+    }
+
+    public bool ConsumeStamina(float amount)
+    {
+        if (p_date == null || p_date.currentStamina <= 0f) return false;
+
+        p_date.StaminaConsume(amount);
+        return true;
     }
 
     public void PerformMeleeAttack(int damage, float radius, string animTrigger)

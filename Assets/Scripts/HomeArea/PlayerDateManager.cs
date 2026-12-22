@@ -104,6 +104,16 @@ public class PlayerDateManager : MonoBehaviour
         }
     }
 
+    // スタミナ加減処理
+    public void StaminaRecover(float recover)
+    {
+        currentStamina = Mathf.Min(currentStamina + recover, maxStamina);
+    }
+
+    public void StaminaConsume(float consume)
+    {
+        currentStamina = Mathf.Max(currentStamina - consume, 0f);
+    }
 
     //スコア加減処理
     public void UpGoldScore(int score)
@@ -130,6 +140,7 @@ public class PlayerDateManager : MonoBehaviour
         stagelvl = 1;
         check = 1000;
         currentHp = 100;
+        currentStamina = 100;
         goldscore = 0;
     }
 }

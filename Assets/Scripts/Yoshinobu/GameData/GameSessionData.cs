@@ -11,6 +11,10 @@ public class GameSessionData : MonoBehaviour
     public bool HasSavedData { get; private set; } = false;
     public float MaxHp { get; private set; }
     public float CurrentHp { get; private set; }
+
+    //スタミナ追加したよ by 髙橋
+    public float MaxStamina { get; private set; }
+    public float CurrentStamina { get; private set; }
     public int GoldScore { get; private set; }
     public int CheckScore { get; private set; }
     public int LevelStage { get; private set; }
@@ -33,10 +37,12 @@ public class GameSessionData : MonoBehaviour
     /// <summary>
     /// シーン遷移前（または随時）に現在の状態を保存する
     /// </summary>
-    public void SaveSession(float maxHp, float currentHp, int goldScore, int check, int levelstage,  ItemInstance[] currentSlots)
+    public void SaveSession(float maxHp, float currentHp, float maxStamina,float currentStamina,int goldScore, int check, int levelstage,  ItemInstance[] currentSlots)
     {
         MaxHp = maxHp;
         CurrentHp = currentHp;
+        MaxStamina = maxStamina;
+        CurrentStamina = currentStamina;
         GoldScore = goldScore;
         CheckScore = check;
         LevelStage = levelstage;

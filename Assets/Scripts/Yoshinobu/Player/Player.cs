@@ -271,7 +271,13 @@ public class Player : MonoBehaviour
         if (GameSessionData.Instance == null) return;
 
         ItemInstance[] currentSlots = inventory != null ? inventory.Slots : null;
-        GameSessionData.Instance.SaveSession(p_date.maxHp, p_date.currentHp, p_date.goldscore,p_date.check,p_date.stagelvl, currentSlots);
+        GameSessionData.Instance.SaveSession(p_date.maxHp, p_date.currentHp, 
+                                             p_date.maxStamina, p_date.currentStamina,
+                                             p_date.goldscore,
+                                             p_date.check,
+                                             p_date.stagelvl, 
+                                             currentSlots
+                                             );
     }
 
     /// <summary>
@@ -283,6 +289,8 @@ public class Player : MonoBehaviour
 
         p_date.maxHp = GameSessionData.Instance.MaxHp;
         p_date.currentHp = GameSessionData.Instance.CurrentHp;
+        p_date.maxStamina = GameSessionData.Instance.MaxStamina;
+        p_date.currentStamina = GameSessionData.Instance.CurrentStamina;
         p_date.goldscore = GameSessionData.Instance.GoldScore;
         p_date.check = GameSessionData.Instance.CheckScore;
         p_date.stagelvl = GameSessionData.Instance.LevelStage;

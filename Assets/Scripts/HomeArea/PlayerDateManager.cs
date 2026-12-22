@@ -1,7 +1,5 @@
-using Mono.Cecil.Cil;
 using UnityEngine;
 using UnityEngine.Rendering;
-using static Unity.VisualScripting.Dependencies.Sqlite.SQLite3;
 
 //[Header("各種支払いコスト設定")]
 public enum CostType
@@ -26,6 +24,8 @@ public class PlayerDateManager : MonoBehaviour
     [Header("ステータス")]
     [SerializeField] public float maxHp = 100f;
     [SerializeField] public float currentHp = 100f;
+    [SerializeField] public float maxStamina = 100f;
+    [SerializeField] public float currentStamina = 100f;
 
     [Header("スコア")]
     [SerializeField] public int goldscore = 0;

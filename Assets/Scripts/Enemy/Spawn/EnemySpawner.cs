@@ -154,6 +154,42 @@ public class EnemySpawner : MonoBehaviour
         );
     }
 
+    // 特殊イベント用の敵を1体生成する
+    public bool TrySpawnSpecialEnemy(GameObject prefab)
+    {
+        if (prefab == null)
+        {
+            Debug.LogError("特殊敵Prefabが未設定です");
+            return false;
+        }
+
+        if (player == null)
+        {
+            Debug.LogError("Playerが未設定です");
+            return false;
+        }
+
+        // NavMesh情報を取得
+        NavMeshTriangulation navMesh =
+            NavMesh.CalculateTriangulation();
+
+        if (navMesh.indices.Length < 3)
+        {
+            Debug.LogWarning("NavMeshが存在しません");
+            return false;
+        }
+        Physics.SyncTransforms();
+
+        // AIレベル1で特殊敵を生成
+        bool success = SpawnEnemy(
+            prefab,
+            navMesh,
+            1
+        );
+
+        return success;
+    }
+
     public void StartAllEnemies()
     {
         RemoveDestroyedEnemies();

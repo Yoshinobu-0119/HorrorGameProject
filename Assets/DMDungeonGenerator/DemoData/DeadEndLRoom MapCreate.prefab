@@ -503,7 +503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5501150146831203405, guid: a5c91660b1d52494bb64795a0e34c3a1, type: 3}
       propertyPath: m_Name
-      value: LRoom MapCreate
+      value: DeadEndLRoom MapCreate
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -513,7 +513,7 @@ PrefabInstance:
       insertIndex: 0
       addedObject: {fileID: 3219729585918795074}
     - targetCorrespondingSourceObject: {fileID: 2602883256117322261, guid: a5c91660b1d52494bb64795a0e34c3a1, type: 3}
-      insertIndex: 8
+      insertIndex: -1
       addedObject: {fileID: 7268707506864485705}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a5c91660b1d52494bb64795a0e34c3a1, type: 3}

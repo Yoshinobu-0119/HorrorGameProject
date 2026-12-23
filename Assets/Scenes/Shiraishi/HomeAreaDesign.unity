@@ -3547,6 +3547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   p_date: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!114 &619652848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3824,6 +3825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   p_date: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!114 &663960587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4777,6 +4779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   p_date: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!114 &774667605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6045,7 +6048,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &900240634
 BoxCollider:
   m_ObjectHideFlags: 0

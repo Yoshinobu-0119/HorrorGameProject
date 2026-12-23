@@ -698,7 +698,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30BF\u30A4\u30C8\u30EB\u304C\u307E\u3060\n\u6C7A\u307E\u3063\u3066\u306A\u3044\u4EF6\u306B\u3064\u3044\u3066"
+  m_text: "\u6028       \u5B9D"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
   m_sharedMaterial: {fileID: -782889984204352144, guid: d3d8f258f127e8c4fbc6df8ec62385ff, type: 2}
@@ -725,8 +725,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 300
+  m_fontSizeBase: 300
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

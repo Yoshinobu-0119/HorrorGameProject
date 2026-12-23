@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: test
   description: 
-  TargetRooms: 130
-  minRooms: 70
+  TargetRooms: 150
+  minRooms: 100
   useDeadendRooms: 1
   spawnRooms:
   - {fileID: 5289254555244821984, guid: 8e64d72deb2585242a1ff16870c541ad, type: 3}
   possibleRooms:
-  - {fileID: 0}
+  - {fileID: 934548273003011232, guid: a23442b325ce47ea92382b2388b131c9, type: 3}
   possibleLoopRooms: []
   deadendRooms:
   - {fileID: 32611840709996495, guid: 1766d23118cc6c24e95a41ab9c227c8c, type: 3}

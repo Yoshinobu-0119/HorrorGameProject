@@ -187,4 +187,12 @@ public class InventorySystem : MonoBehaviour
 
         OnInventoryChanged?.Invoke();
     }
+
+    public void ResetItem()
+    {
+        for (int i = 0; i <  slots.Length; i++)
+        {
+            slots[i] = null;
+        }
+    }
 }

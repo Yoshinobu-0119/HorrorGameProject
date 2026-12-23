@@ -15,12 +15,13 @@ MonoBehaviour:
   id: 1
   itemName: "\u91D1\u8CA8"
   itemDescription: "\u91D1\u306E\u30B3\u30A4\u30F3\u3002\u96C6\u3081\u3066\u58F2\u308D\u3046"
-  icon: {fileID: 0}
-  itemModel: {fileID: 5075854595145230985, guid: 327e515ef0579104b95d79ce1fb51cc4, type: 3}
+  icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
+  itemModel: {fileID: 607875597230220093, guid: 6423afccf111109499f0cb3f5022b542, type: 3}
+  useSpriteInInventory: 0
   offsetPos: {x: 0, y: 0, z: 0}
   offsetScale: {x: 1, y: 1, z: 1}
   offsetRotation: {x: 0, y: 0, z: 0}
-  baseSellValue: 1
+  baseSellValue: 5
   maxStackSize: 64
   useSound: {fileID: 0}
   executeDuration: 0

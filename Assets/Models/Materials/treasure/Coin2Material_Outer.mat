@@ -14,7 +14,9 @@ Material:
   m_ValidKeywords:
   - _EMISSION
   - _METALLICSPECGLOSSMAP
+  - _NORMALMAP
   - _OCCLUSIONMAP
+  - _PARALLAXMAP
   m_InvalidKeywords: []
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
@@ -29,11 +31,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: fbb16f5f27610b24d80653dcfe6550b9, type: 3}
+        m_Texture: {fileID: 2800000, guid: a5d2097709d571143bcc43ba6b65a2bc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 147295723824d5f4fb6ccda3681eb5f2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 76a6b6ba4a10013439ff9670ccd05836, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -49,23 +51,23 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
-        m_Texture: {fileID: 2800000, guid: fbb16f5f27610b24d80653dcfe6550b9, type: 3}
+        m_Texture: {fileID: 2800000, guid: a0605ce35a3cb3f4c8b2d00608a7794b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: a5d2097709d571143bcc43ba6b65a2bc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 24993b64b2ee3cd42a030296879add02, type: 3}
+        m_Texture: {fileID: 2800000, guid: e267e97142b41ed40ab8d3ad43967435, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: e0c09a52588fc9c408bd49de7f63c03f, type: 3}
+        m_Texture: {fileID: 2800000, guid: a131c137863866c46a2ee9b847bb56ba, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 2800000, guid: caf9b8de1f0a26845bbba4a5fa707ce6, type: 3}
+        m_Texture: {fileID: 2800000, guid: a512cf1c9dd151b4b84db2f907b39324, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class MiniMapFloorController : MonoBehaviour
@@ -10,6 +11,8 @@ public class MiniMapFloorController : MonoBehaviour
     private bool hasStartFloor;
     private float startFloorY;
     private int currentFloor;
+
+    [SerializeField] private TextMeshProUGUI floorText;
 
     private void Start()
     {
@@ -40,6 +43,18 @@ public class MiniMapFloorController : MonoBehaviour
 
             //現在の階層を計算する
             currentFloor = Mathf.RoundToInt((feetY - startFloorY) / floorHeight);
+
+            // 0層を1層として表示するために+1する
+            int displayFloor = currentFloor + 1;
+            //0層を地下1層として表示するために、displayFloorが0以下の場合は地下階として表示する
+            if (displayFloor <= 0)
+            {
+                floorText.text = $"地下{-displayFloor + 1}層";
+            }
+            else
+            {
+                floorText.text = $"{displayFloor}層";
+            }
         }
 
         if (!hasStartFloor)

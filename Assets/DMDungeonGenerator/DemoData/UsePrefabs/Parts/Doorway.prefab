@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 8531500688567129299}
   - component: {fileID: 4163097546512960235}
   m_Layer: 12
-  m_Name: Minimapwall
+  m_Name: MiniMapWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -176,9 +176,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4989240772408012604}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.898, y: 0.01999998, z: -0.055}
-  m_LocalScale: {x: 0.21490164, y: 0.15, z: 0.11759952}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.8827076, y: 0.02000001, z: -0.084}
+  m_LocalScale: {x: 0.25, y: 0.15, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6631639798079760259}
@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 4605806059239428734}
   - component: {fileID: 1358591396949614725}
   m_Layer: 12
-  m_Name: Minimapwall (1)
+  m_Name: MiniMapWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -262,9 +262,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5266665699004031668}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.106, y: 0.01999998, z: -0.043}
-  m_LocalScale: {x: 0.2173318, y: 0.15, z: 0.11759952}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.117292374, y: 0.02000001, z: -0.084}
+  m_LocalScale: {x: 0.25, y: 0.15, z: 0.05}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6631639798079760259}

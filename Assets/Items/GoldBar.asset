@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00469f650877ae8438333fde3ea3df11, type: 3}
+  m_Name: GoldBar
+  m_EditorClassIdentifier: 
+  id: 6
+  itemName: 
+  itemDescription: "\u91D1\u584A\u3060\uFF01\uFF01\uFF01\u5024\u6BB5\u9AD8\u3059\u304E\u308B\uFF01\uFF01\uFF01"
+  icon: {fileID: 21300000, guid: 5937f15224feb92408804e6aebb37e01, type: 3}
+  itemModel: {fileID: 2701098028186012136, guid: a50a209a9cda1fd4aa87fc32fd0e9a49, type: 3}
+  useSpriteInInventory: 0
+  offsetPos: {x: 0, y: 0, z: 0}
+  offsetScale: {x: 1, y: 1, z: 1}
+  offsetRotation: {x: 0, y: 0, z: 0}
+  baseSellValue: 500
+  maxStackSize: 64
+  useSound: {fileID: 0}
+  executeDuration: 0
+  reduceAmountOnUse: 0
+  actions: []
+  references:
+    version: 2
+    RefIds: []

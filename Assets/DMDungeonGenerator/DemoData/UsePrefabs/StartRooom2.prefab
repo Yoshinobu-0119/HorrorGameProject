@@ -690,7 +690,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eea5d7d3557328544be82cabdefa1968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: HomeArea
+  sceneName: HomeAreaDesign
   eyes: {fileID: 5234257052695071106}
 --- !u!114 &5234257052695071106
 MonoBehaviour:
@@ -705,6 +705,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   p_date: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!1 &8169952484819273610
 GameObject:
   m_ObjectHideFlags: 0
